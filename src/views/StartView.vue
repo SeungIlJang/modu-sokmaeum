@@ -10,6 +10,7 @@ import { currentLook, currentType, day } from '../stores/day.js'
 
     <template v-if="day.mode === 'special'">
       <h1 class="page-title">{{ day.special.name }}</h1>
+      <img class="special-scene" :src="`./assets/${day.special.id}.png`" width="1200" height="600" alt="" />
       <p class="hint-line card">{{ day.hint }}</p>
       <p class="hint center">특별한 날에는 컨디션이 없어요.<br>장면 다섯 개, 선택은 세 개 중 하나예요.</p>
     </template>

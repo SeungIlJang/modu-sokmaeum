@@ -119,6 +119,7 @@ onBeforeUnmount(() => { if (preview.value) URL.revokeObjectURL(preview.value) })
       <span class="eyebrow">우리 사이 · {{ stage.id }}단계</span>
       <p><b>+{{ bond.gain }}</b> {{ stage.name }}<template v-if="next"> · '{{ next.name }}'까지 {{ next.min - bond.after }}점</template></p>
       <template v-if="bond.stageUp">
+        <img class="stage-art" :src="`./assets/stage-${bond.stageUp.id}.png`" width="120" height="120" alt="" />
         <p class="stage-up">단계가 올랐어요 · {{ bond.stageUp.name }}</p>
         <p class="stage-line">{{ look.name }}: "{{ type.bondLines[bond.stageUp.id - 2] }}"</p>
         <ul v-if="opened.length" class="memo"><li v-for="line in opened" :key="line">{{ line }} 열림</li></ul>

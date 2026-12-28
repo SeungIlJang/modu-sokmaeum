@@ -6,8 +6,8 @@
     "profile": {"contact": "답장은 정확하다. 길지는 않다.", "conflict": "화나면 조용해진다. 날짜와 사실은 다 기억한다.", "affection": "말 대신 우산을 챙겨 온다.", "money": "영수증을 모은다. 기념일 예산은 따로 있다.", "plans": "10분 전에 도착해 있다."},
     "tone": { "ending": { "up": ".", "down": "." }, "emoji": { "up": "", "down": "" }, "length": "short", "habit": "(시계를 본다)" },
     "looks": [
-      { "name": "한결", "avatar": { "face": "square", "hair": "part", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#3D4A6B", "bg": "#DCE6F5", "extra": "glasses" } },
-      { "name": "지안", "avatar": { "face": "soft", "hair": "bob", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#4E6B57", "bg": "#E1EEDD", "extra": "none" } }
+      { "name": "한결", "avatar": { "design": "istj-m", "face": "square", "hair": "part", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#3D4A6B", "bg": "#DCE6F5", "extra": "glasses" } },
+      { "name": "지안", "avatar": { "design": "istj-f", "face": "soft", "hair": "bob", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#4E6B57", "bg": "#E1EEDD", "extra": "none" } }
     ],
     "endings": { "s": "당신이 고정 일정으로 등록됨", "a": "다음 약속이 3주 치 예약됨", "b": "'검토 중' 폴더에 보관됨", "c": "오늘 일이 날짜와 함께 기록됨" },
     "hiddenEnding": ["할 일 1번. 어제 하루 정리.", "좋았던 점: 같이 있으면 시간이 빨리 감. 시계로 확인함.", "다음 주 토요일 11시. 미리 비워 둠.", "비운 이유는 묻지 않으면 말 안 할 예정."],
@@ -21,8 +21,8 @@
     "profile": {"contact": "답이 늦으면 먼저 걱정부터 한다.", "conflict": "참는다. 그리고 다 기억한다.", "affection": "좋아한다고 말한 간식이 가방에서 나온다.", "money": "자기한테는 아끼고 상대에게는 쓴다.", "plans": "약속 전날 '내일 맞지?' 하고 확인한다."},
     "tone": { "ending": { "up": "~", "down": "…" }, "emoji": { "up": "🙂", "down": "" }, "length": "normal", "habit": "(물컵을 밀어 준다)" },
     "looks": [
-      { "name": "다온", "avatar": { "face": "round", "hair": "short", "skin": "#FFE3CC", "hairColor": "#8A5A3C", "top": "#E9A23B", "bg": "#FFF0C9", "extra": "none" } },
-      { "name": "은호", "avatar": { "face": "soft", "hair": "long", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#7FA8A0", "bg": "#DDEFEA", "extra": "none" } }
+      { "name": "다온", "avatar": { "design": "isfj-m", "face": "round", "hair": "short", "skin": "#FFE3CC", "hairColor": "#8A5A3C", "top": "#E9A23B", "bg": "#FFF0C9", "extra": "none" } },
+      { "name": "은호", "avatar": { "design": "isfj-f", "face": "soft", "hair": "long", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#7FA8A0", "bg": "#DDEFEA", "extra": "none" } }
     ],
     "endings": { "s": "당신 몫의 보온병이 하나 더 생김", "a": "당신의 '아무거나'가 전부 외워짐", "b": "'괜찮아'를 일곱 번 들음. 안 괜찮음", "c": "3주 뒤에 오늘 얘기가 나올 예정" },
     "hiddenEnding": ["어제 자기가 기침을 두 번 했다.", "생강이랑 꿀 사기.", "서운했던 건 적다가 지웠다. 좋았던 걸 세 줄 썼다.", "다음에 볼 때 보온병은 두 개."],
@@ -36,8 +36,8 @@
     "profile": {"contact": "짧게 답하고 길게 생각한다.", "conflict": "말없이 문을 닫는다. 열리기까지 시간이 걸린다.", "affection": "편지를 쓴다. 세 번 고쳐 쓴다.", "money": "의미 있는 데에는 아끼지 않는다.", "plans": "약속은 지킨다. 다만 전날부터 마음의 준비가 필요하다."},
     "tone": { "ending": { "up": ".", "down": "…" }, "emoji": { "up": "", "down": "" }, "length": "long", "habit": "(가만히 눈을 본다)" },
     "looks": [
-      { "name": "윤슬", "avatar": { "face": "long", "hair": "part", "skin": "#FFE3CC", "hairColor": "#2E2A33", "top": "#7A4E7E", "bg": "#EADFF2", "extra": "none" } },
-      { "name": "새벽", "avatar": { "face": "soft", "hair": "long", "skin": "#FFD9B8", "hairColor": "#3D4A6B", "top": "#5C6F91", "bg": "#DDE4F2", "extra": "glasses" } }
+      { "name": "윤슬", "avatar": { "design": "infj-m", "face": "long", "hair": "part", "skin": "#FFE3CC", "hairColor": "#2E2A33", "top": "#7A4E7E", "bg": "#EADFF2", "extra": "none" } },
+      { "name": "새벽", "avatar": { "design": "infj-f", "face": "soft", "hair": "long", "skin": "#FFD9B8", "hairColor": "#3D4A6B", "top": "#5C6F91", "bg": "#DDE4F2", "extra": "glasses" } }
     ],
     "endings": { "s": "당신이 장문 메시지 수신인으로 선정됨", "a": "마음의 문이 한 뼘 열림. 기록적인 속도", "b": "웃고 있지만 관찰 일지가 작성되는 중", "c": "조용히 문이 닫힘. 소리도 안 남" },
     "hiddenEnding": ["어제 자기가 웃을 때 눈이 먼저 웃었다.", "그 표정의 이름을 아직 못 정했다.", "쓰다 보니 세 쪽이 됐다. 보내지는 않는다.", "언젠가 물어보면 한 줄만 보여 줄 것."],
@@ -51,8 +51,8 @@
     "profile": {"contact": "용건이 있을 때 연락한다. 그 용건이 '보고 싶다'일 때도 있다.", "conflict": "감정보다 원인을 먼저 정리해 온다.", "affection": "필요하다고 한 것을 조용히 주문해 둔다.", "money": "비교표를 만든 뒤에 산다.", "plans": "동선까지 짜 온다."},
     "tone": { "ending": { "up": ".", "down": "." }, "emoji": { "up": "", "down": "" }, "length": "short", "habit": "(메모를 한다)" },
     "looks": [
-      { "name": "이든", "avatar": { "face": "long", "hair": "short", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#2E2A33", "bg": "#D9D6E0", "extra": "glasses" } },
-      { "name": "서우", "avatar": { "face": "square", "hair": "bun", "skin": "#FFD9B8", "hairColor": "#3D4A6B", "top": "#4B5E7A", "bg": "#DCE3EC", "extra": "none" } }
+      { "name": "이든", "avatar": { "design": "intj-m", "face": "long", "hair": "short", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#2E2A33", "bg": "#D9D6E0", "extra": "glasses" } },
+      { "name": "서우", "avatar": { "design": "intj-f", "face": "square", "hair": "bun", "skin": "#FFD9B8", "hairColor": "#3D4A6B", "top": "#4B5E7A", "bg": "#DCE3EC", "extra": "none" } }
     ],
     "endings": { "s": "당신이 5개년 계획에 포함됨", "a": "'괜찮은 사람' 판정. 재검토 예정 없음", "b": "당신의 장단점 표가 작성되는 중", "c": "'효율이 낮다'는 결론이 남" },
     "hiddenEnding": ["어제 하루 검토 결과.", "예상과 다른 점이 네 번 있었음. 전부 나쁘지 않았음.", "3년 계획 수정: 두 사람 기준으로 다시 계산.", "이 메모는 공유하지 않음. 아직은."],
@@ -66,8 +66,8 @@
     "profile": {"contact": "읽고 한참 뒤에 답한다. 잊은 게 아니다.", "conflict": "자리를 피했다가 풀리면 돌아온다.", "affection": "고장 난 걸 고쳐 놓는다. 생색은 없다.", "money": "장비에는 쓴다. 나머지는 관심 없다.", "plans": "'그때 봐서'라고 하고 진짜 온다."},
     "tone": { "ending": { "up": "", "down": "" }, "emoji": { "up": "", "down": "" }, "length": "short", "habit": "(어깨를 으쓱한다)" },
     "looks": [
-      { "name": "가람", "avatar": { "face": "square", "hair": "spiky", "skin": "#E8B48A", "hairColor": "#2E2A33", "top": "#5A5F66", "bg": "#DEE2E6", "extra": "none" } },
-      { "name": "재이", "avatar": { "face": "round", "hair": "bob", "skin": "#F6C7A0", "hairColor": "#5B3A29", "top": "#4E6B57", "bg": "#DDEADF", "extra": "none" } }
+      { "name": "가람", "avatar": { "design": "istp-m", "face": "square", "hair": "spiky", "skin": "#E8B48A", "hairColor": "#2E2A33", "top": "#5A5F66", "bg": "#DEE2E6", "extra": "none" } },
+      { "name": "재이", "avatar": { "design": "istp-f", "face": "round", "hair": "bob", "skin": "#F6C7A0", "hairColor": "#5B3A29", "top": "#4E6B57", "bg": "#DDEADF", "extra": "none" } }
     ],
     "endings": { "s": "당신 물건은 전부 평생 무상 수리", "a": "답장이 세 글자에서 다섯 글자로 늚", "b": "'ㅇㅇ'을 받음. 나쁜 뜻은 아님", "c": "읽음 표시만 남기고 자전거 타러 감" },
     "hiddenEnding": ["어제. 나쁘지 않았음.", "자기 자전거 브레이크에서 소리 남. 주말에 고칠 것.", "말을 많이 안 해도 됐음. 그게 좋았음.", "끝."],
@@ -81,8 +81,8 @@
     "profile": {"contact": "사진 한 장으로 답한다.", "conflict": "싸우기보다 사라진다.", "affection": "좋았던 걸 기억했다가 슬쩍 내민다.", "money": "예쁜 것 앞에서 지갑이 약하다.", "plans": "가는 길에 꽃을 보다가 조금 늦는다."},
     "tone": { "ending": { "up": "…!", "down": "…" }, "emoji": { "up": "🌿", "down": "" }, "length": "normal", "habit": "(소매를 만지작거린다)" },
     "looks": [
-      { "name": "여름", "avatar": { "face": "round", "hair": "cap", "skin": "#FFD9B8", "hairColor": "#8A5A3C", "top": "#6FA287", "bg": "#E0F0E4", "extra": "freckles" } },
-      { "name": "소리", "avatar": { "face": "soft", "hair": "long", "skin": "#FFE3CC", "hairColor": "#C98A3F", "top": "#E5A0A0", "bg": "#FBE4E1", "extra": "none" } }
+      { "name": "여름", "avatar": { "design": "isfp-m", "face": "round", "hair": "cap", "skin": "#FFD9B8", "hairColor": "#8A5A3C", "top": "#6FA287", "bg": "#E0F0E4", "extra": "freckles" } },
+      { "name": "소리", "avatar": { "design": "isfp-f", "face": "soft", "hair": "long", "skin": "#FFE3CC", "hairColor": "#C98A3F", "top": "#E5A0A0", "bg": "#FBE4E1", "extra": "none" } }
     ],
     "endings": { "s": "당신이 사진첩 즐겨찾기에 들어감", "a": "말없이 과자 반쪽을 받음. 큰 의미임", "b": "'응 좋아'를 받음. 진짜인지는 미궁", "c": "상대가 조용히 이불 속으로 사라짐" },
     "hiddenEnding": ["어제 노을 색을 적어 두려다 못 적었다.", "대신 자기 옆모습을 그렸다. 좀 닮았다.", "보여 줄지는 모르겠다.", "서랍 맨 위 칸에 넣어 둠."],
@@ -96,8 +96,8 @@
     "profile": {"contact": "답장을 썼다 지웠다 한다. 그래서 늦는다.", "conflict": "괜찮다고 한다. 밤에 혼자 속상해한다.", "affection": "노래를 골라 보낸다. 가사를 꼭 들어야 한다.", "money": "쓸모보다 마음이 가는 데 쓴다.", "plans": "약속은 소중하다. 당일 아침의 기분이 변수다."},
     "tone": { "ending": { "up": "…!", "down": "…" }, "emoji": { "up": "🥹", "down": "🥲" }, "length": "long", "habit": "(말끝이 작아진다)" },
     "looks": [
-      { "name": "단비", "avatar": { "face": "soft", "hair": "short", "skin": "#FFE3CC", "hairColor": "#7A4E7E", "top": "#B39BD6", "bg": "#EDE5F8", "extra": "none" } },
-      { "name": "하람", "avatar": { "face": "round", "hair": "bob", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#8FB3D9", "bg": "#E1EDF8", "extra": "freckles" } }
+      { "name": "단비", "avatar": { "design": "infp-m", "face": "soft", "hair": "short", "skin": "#FFE3CC", "hairColor": "#7A4E7E", "top": "#B39BD6", "bg": "#EDE5F8", "extra": "none" } },
+      { "name": "하람", "avatar": { "design": "infp-f", "face": "round", "hair": "bob", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#8FB3D9", "bg": "#E1EDF8", "extra": "freckles" } }
     ],
     "endings": { "s": "당신이 주인공인 글이 공책 세 쪽", "a": "새벽 감성 메시지 수신 자격을 얻음", "b": "'괜찮아'를 두 번 들음. 안 괜찮음", "c": "슬픈 노래 목록에 한 곡이 추가됨" },
     "hiddenEnding": ["어제 자기가 한 말을 일곱 번 되감았다.", "좋은 뜻이었다고 결론 냄. 세 시간 걸림.", "오늘의 문장: 같이 걸으면 길이 짧아진다.", "이 공책은 언젠가 자기에게 줄 것. 아마도."],
@@ -111,8 +111,8 @@
     "profile": {"contact": "궁금한 게 생기면 새벽에도 보낸다.", "conflict": "싸우다가 논리의 재미에 빠진다.", "affection": "어렵게 찾은 정보를 선물로 준다.", "money": "사기 전에 한 달 조사한다. 그러다 안 산다.", "plans": "시간을 잊는다. 미안해하기는 한다."},
     "tone": { "ending": { "up": ".", "down": "." }, "emoji": { "up": "", "down": "" }, "length": "normal", "habit": "(천장을 본다)" },
     "looks": [
-      { "name": "누리", "avatar": { "face": "long", "hair": "part", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#6B7280", "bg": "#E3E5EA", "extra": "glasses" } },
-      { "name": "세온", "avatar": { "face": "round", "hair": "bun", "skin": "#FFE3CC", "hairColor": "#4E6B57", "top": "#88A9A0", "bg": "#E0EEEA", "extra": "none" } }
+      { "name": "누리", "avatar": { "design": "intp-m", "face": "long", "hair": "part", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#6B7280", "bg": "#E3E5EA", "extra": "glasses" } },
+      { "name": "세온", "avatar": { "design": "intp-f", "face": "round", "hair": "bun", "skin": "#FFE3CC", "hairColor": "#4E6B57", "top": "#88A9A0", "bg": "#E0EEEA", "extra": "none" } }
     ],
     "endings": { "s": "당신이 '흥미로운 사람' 폴더에 저장됨", "a": "새벽 2시에 읽을거리 다섯 개가 올 예정", "b": "당신에 대한 가설을 검증하는 중", "c": "대화 창이 다른 창 스무 개 뒤로 밀림" },
     "hiddenEnding": ["질문: 왜 어제는 시간이 빨리 갔나.", "가설 1. 대화가 재밌었다. 가설 2. 자기가 재밌었다.", "두 가설은 구분이 안 됨. 추가 관찰 필요.", "관찰 일정: 가능한 한 자주."],
@@ -126,8 +126,8 @@
     "profile": {"contact": "글자보다 전화가 빠르다.", "conflict": "그 자리에서 터뜨리고 그 자리에서 잊는다.", "affection": "말보다 같이 뭘 한다.", "money": "지금 재밌는 데 쓴다.", "plans": "당일에 '지금 나와'가 온다."},
     "tone": { "ending": { "up": "!", "down": "." }, "emoji": { "up": "🔥", "down": "" }, "length": "short", "habit": "(다리를 떤다)" },
     "looks": [
-      { "name": "바다", "avatar": { "face": "square", "hair": "spiky", "skin": "#E8B48A", "hairColor": "#B5533C", "top": "#D9482B", "bg": "#FBDDD3", "extra": "none" } },
-      { "name": "로운", "avatar": { "face": "round", "hair": "bun", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#2F6F8F", "bg": "#D8EAF3", "extra": "freckles" } }
+      { "name": "바다", "avatar": { "design": "estp-m", "face": "square", "hair": "spiky", "skin": "#E8B48A", "hairColor": "#B5533C", "top": "#D9482B", "bg": "#FBDDD3", "extra": "none" } },
+      { "name": "로운", "avatar": { "design": "estp-f", "face": "round", "hair": "bun", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#2F6F8F", "bg": "#D8EAF3", "extra": "freckles" } }
     ],
     "endings": { "s": "당신이 다음 모험의 옆자리에 배정됨", "a": "'내일도 콜?'을 받음", "b": "재미는 있었음. 근데 좀 느렸음", "c": "상대가 기다리다 혼자 먼저 출발함" },
     "hiddenEnding": ["어제 재밌었음. 끝!", "이라고 쓰려다 한 줄 더 씀.", "다음엔 바다 가자고 할 것. 당일에 말할 것.", "자기가 '지금?' 하고 놀라는 얼굴이 제일 좋음."],
@@ -141,8 +141,8 @@
     "profile": {"contact": "하루에도 사진이 열 장씩 온다.", "conflict": "서운하면 얼굴에 다 써 있다. 풀리는 것도 빠르다.", "affection": "사람들 앞에서도 좋아하는 티를 낸다.", "money": "좋은 날엔 통 크게 쓴다.", "plans": "약속이 겹치면 다 같이 보자고 한다."},
     "tone": { "ending": { "up": "!!", "down": "…" }, "emoji": { "up": "😆", "down": "🥺" }, "length": "long", "habit": "(표정에 다 써 있다)" },
     "looks": [
-      { "name": "라온", "avatar": { "face": "round", "hair": "cap", "skin": "#FFD9B8", "hairColor": "#C98A3F", "top": "#F08A5D", "bg": "#FFE6C9", "extra": "none" } },
-      { "name": "태이", "avatar": { "face": "soft", "hair": "bun", "skin": "#E8B48A", "hairColor": "#B5533C", "top": "#E9C03B", "bg": "#FFF3C4", "extra": "none" } }
+      { "name": "라온", "avatar": { "design": "esfp-m", "face": "round", "hair": "cap", "skin": "#FFD9B8", "hairColor": "#C98A3F", "top": "#F08A5D", "bg": "#FFE6C9", "extra": "none" } },
+      { "name": "태이", "avatar": { "design": "esfp-f", "face": "soft", "hair": "bun", "skin": "#E8B48A", "hairColor": "#B5533C", "top": "#E9C03B", "bg": "#FFF3C4", "extra": "none" } }
     ],
     "endings": { "s": "오늘 찍은 사진 214장, 전부 당신과 함께", "a": "'같이 놀면 재밌는 사람'으로 소문남", "b": "사진은 찍었는데 올릴지 고민 중", "c": "축제가 일찍 끝남. 폭죽이 남았음" },
     "hiddenEnding": ["어제 사진 214장 중에 187장이 흔들렸다.", "근데 흔들린 게 더 좋다. 웃다가 찍어서.", "제일 잘 나온 건 배경 화면으로 했다.", "자기한테는 비밀. 들키면 또 한 장 찍지 뭐."],
@@ -156,8 +156,8 @@
     "profile": {"contact": "답이 세 개씩 연달아 온다.", "conflict": "서운한 걸 길게 말하고, 말하다가 풀린다.", "affection": "칭찬이 하루에 열 번 나온다.", "money": "하고 싶은 게 많아 지갑이 바쁘다.", "plans": "계획은 세웠다. 가는 길에 바뀐다."},
     "tone": { "ending": { "up": "!!", "down": "…" }, "emoji": { "up": "✨", "down": "🥲" }, "length": "long", "habit": "(눈이 커진다)" },
     "looks": [
-      { "name": "하늘", "avatar": { "face": "round", "hair": "spiky", "skin": "#FFE3CC", "hairColor": "#B5533C", "top": "#F2A541", "bg": "#FFEBC8", "extra": "freckles" } },
-      { "name": "도담", "avatar": { "face": "soft", "hair": "long", "skin": "#F6C7A0", "hairColor": "#7A4E7E", "top": "#5BB5A2", "bg": "#D9F1EB", "extra": "none" } }
+      { "name": "하늘", "avatar": { "design": "enfp-m", "face": "round", "hair": "spiky", "skin": "#FFE3CC", "hairColor": "#B5533C", "top": "#F2A541", "bg": "#FFEBC8", "extra": "freckles" } },
+      { "name": "도담", "avatar": { "design": "enfp-f", "face": "soft", "hair": "long", "skin": "#F6C7A0", "hairColor": "#7A4E7E", "top": "#5BB5A2", "bg": "#D9F1EB", "extra": "none" } }
     ],
     "endings": { "s": "떡볶이 트럭 공동 대표로 임명됨", "a": "별명이 세 개 생김. 매일 바뀜", "b": "'다음엔 더 재밌게 놀자!'를 받음", "c": "밤 10시에 '우리 얘기 좀 해'를 받음" },
     "hiddenEnding": ["새 아이디어! 자기랑 할 것 목록 만들기!", "1번 떡볶이 트럭, 2번 별 보기, 3번은 아직 모름.", "쓰다 보니 31번까지 갔다.", "32번: 이 목록 잃어버리지 않기."],
@@ -171,8 +171,8 @@
     "profile": {"contact": "답장 대신 반박이 온다.", "conflict": "말싸움을 놀이로 안다. 선을 넘으면 바로 사과한다.", "affection": "장난이 애정 표현이다.", "money": "신기한 것에 먼저 써 본다.", "plans": "늦고는 그럴듯한 이유를 댄다."},
     "tone": { "ending": { "up": "~", "down": "." }, "emoji": { "up": "😏", "down": "" }, "length": "normal", "habit": "(눈썹을 올린다)" },
     "looks": [
-      { "name": "이룸", "avatar": { "face": "long", "hair": "part", "skin": "#FFD9B8", "hairColor": "#3D4A6B", "top": "#7A4E7E", "bg": "#EBDDF0", "extra": "none" } },
-      { "name": "온유", "avatar": { "face": "square", "hair": "bob", "skin": "#F6C7A0", "hairColor": "#C98A3F", "top": "#2F6F8F", "bg": "#D9E9F2", "extra": "glasses" } }
+      { "name": "이룸", "avatar": { "design": "entp-m", "face": "long", "hair": "part", "skin": "#FFD9B8", "hairColor": "#3D4A6B", "top": "#7A4E7E", "bg": "#EBDDF0", "extra": "none" } },
+      { "name": "온유", "avatar": { "design": "entp-f", "face": "square", "hair": "bob", "skin": "#F6C7A0", "hairColor": "#C98A3F", "top": "#2F6F8F", "bg": "#D9E9F2", "extra": "glasses" } }
     ],
     "endings": { "s": "당신이 평생 토론 상대로 계약됨", "a": "'오, 좀 치는데?' 판정을 받음", "b": "토론은 무승부. 재대결 신청 대기 중", "c": "'그래, 자기 말이 다 맞아'를 받음. 최악의 신호" },
     "hiddenEnding": ["어제의 논점 정리.", "내가 이긴 것 셋, 진 것 둘. 진 두 번이 더 재밌었음.", "결론: 이 사람한테는 져도 됨.", "단, 이 결론은 본인에게 반박당할 수 있음."],
@@ -186,8 +186,8 @@
     "profile": {"contact": "용건, 시간, 장소. 세 줄로 온다.", "conflict": "문제를 번호 매겨 말한다. 해결되면 뒤끝이 없다.", "affection": "말한 건 반드시 해 준다.", "money": "가계부가 있다. 쓸 땐 쓴다.", "plans": "늦으면 미리 연락하라고 한다. 자기는 안 늦는다."},
     "tone": { "ending": { "up": ".", "down": "." }, "emoji": { "up": "", "down": "" }, "length": "normal", "habit": "(손가락으로 꼽는다)" },
     "looks": [
-      { "name": "주원", "avatar": { "face": "square", "hair": "short", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#2F4A6B", "bg": "#D6E0EE", "extra": "none" } },
-      { "name": "현서", "avatar": { "face": "long", "hair": "bun", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#8C3B3B", "bg": "#F3DCDC", "extra": "glasses" } }
+      { "name": "주원", "avatar": { "design": "estj-m", "face": "square", "hair": "short", "skin": "#F6C7A0", "hairColor": "#2E2A33", "top": "#2F4A6B", "bg": "#D6E0EE", "extra": "none" } },
+      { "name": "현서", "avatar": { "design": "estj-f", "face": "long", "hair": "bun", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#8C3B3B", "bg": "#F3DCDC", "extra": "glasses" } }
     ],
     "endings": { "s": "'믿고 맡기는 사람' 인증을 받음", "a": "주간 일정표에 당신 칸이 생김", "b": "개선할 점 세 가지를 전달받음", "c": "오늘 하루가 회의록으로 정리됨" },
     "hiddenEnding": ["어제 점검.", "잘된 점: 약속 시간, 식당, 대화. 보완할 점: 없음.", "다음 일정 후보 세 개 작성 완료.", "'보고 싶다'는 일정표에 칸이 없어서 여기 적음."],
@@ -201,8 +201,8 @@
     "profile": {"contact": "아침 인사와 밤 인사를 빼먹지 않는다.", "conflict": "서운한 걸 말하고, 상대의 서운함도 묻는다.", "affection": "기념일을 먼저 챙긴다.", "money": "주변 사람 선물에 많이 쓴다.", "plans": "약속 장소를 미리 가 본다."},
     "tone": { "ending": { "up": "~!", "down": "…" }, "emoji": { "up": "🥰", "down": "😢" }, "length": "long", "habit": "(표정을 살핀다)" },
     "looks": [
-      { "name": "유진", "avatar": { "face": "round", "hair": "short", "skin": "#FFE3CC", "hairColor": "#8A5A3C", "top": "#E57F84", "bg": "#FCE1E2", "extra": "none" } },
-      { "name": "민서", "avatar": { "face": "soft", "hair": "long", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#E9A23B", "bg": "#FFEFCB", "extra": "none" } }
+      { "name": "유진", "avatar": { "design": "esfj-m", "face": "round", "hair": "short", "skin": "#FFE3CC", "hairColor": "#8A5A3C", "top": "#E57F84", "bg": "#FCE1E2", "extra": "none" } },
+      { "name": "민서", "avatar": { "design": "esfj-f", "face": "soft", "hair": "long", "skin": "#FFD9B8", "hairColor": "#5B3A29", "top": "#E9A23B", "bg": "#FFEFCB", "extra": "none" } }
     ],
     "endings": { "s": "친구 스무 명에게 당신 자랑이 전달됨", "a": "당신 생일이 달력 세 군데에 적힘", "b": "'서운한 거 없어?'를 네 번 받음", "c": "단체방이 조용해짐. 다들 아는 눈치" },
     "hiddenEnding": ["어제 자기가 김치를 남겼다. 매운 걸 못 먹는 듯.", "친구들한테 자랑은 세 명까지만 하기로 했다.", "네 명째에서 참으려다 못 참았다.", "다음엔 안 매운 집으로."],
@@ -216,8 +216,8 @@
     "profile": {"contact": "'밥은 먹었어?'가 매일 온다.", "conflict": "먼저 사과하고 먼저 풀려고 한다.", "affection": "잘하는 점을 구체적으로 말해 준다.", "money": "상대의 꿈에 쓰는 돈은 안 아깝다.", "plans": "모두의 일정을 맞추느라 제일 바쁘다."},
     "tone": { "ending": { "up": "!", "down": "…" }, "emoji": { "up": "💪", "down": "" }, "length": "long", "habit": "(고개를 끄덕인다)" },
     "looks": [
-      { "name": "해솔", "avatar": { "face": "soft", "hair": "part", "skin": "#F6C7A0", "hairColor": "#5B3A29", "top": "#3E8E7E", "bg": "#D8EFE9", "extra": "none" } },
-      { "name": "은유", "avatar": { "face": "round", "hair": "bob", "skin": "#FFD9B8", "hairColor": "#2E2A33", "top": "#D9713B", "bg": "#FBE3D2", "extra": "none" } }
+      { "name": "해솔", "avatar": { "design": "enfj-m", "face": "soft", "hair": "part", "skin": "#F6C7A0", "hairColor": "#5B3A29", "top": "#3E8E7E", "bg": "#D8EFE9", "extra": "none" } },
+      { "name": "은유", "avatar": { "design": "enfj-f", "face": "round", "hair": "bob", "skin": "#FFD9B8", "hairColor": "#2E2A33", "top": "#D9713B", "bg": "#FBE3D2", "extra": "none" } }
     ],
     "endings": { "s": "당신의 성장 기록이 3권째 작성 중", "a": "아침마다 응원 문장이 배달될 예정", "b": "'자기는 더 잘할 수 있어'를 받음", "c": "응원봉이 조용히 내려감" },
     "hiddenEnding": ["오늘의 응원 문장 후보 세 개를 썼다.", "쓰다가 알았다. 어제는 내가 응원받았다.", "자기가 '자기는 어때?' 하고 물어봐 준 순간.", "그 문장은 내가 간직한다."],
@@ -231,8 +231,8 @@
     "profile": {"contact": "답이 빠르고 짧다. 결론부터 온다.", "conflict": "그 자리에서 끝장을 본다. 다음 날엔 깨끗하다.", "affection": "상대의 목표를 같이 밀어준다.", "money": "쓸 데와 안 쓸 데가 분명하다.", "plans": "일정표를 공유해 온다."},
     "tone": { "ending": { "up": ".", "down": "." }, "emoji": { "up": "", "down": "" }, "length": "short", "habit": "(벌써 검색 중이다)" },
     "looks": [
-      { "name": "지우", "avatar": { "face": "long", "hair": "short", "skin": "#FFD9B8", "hairColor": "#2E2A33", "top": "#8C2F2F", "bg": "#F2D9D9", "extra": "none" } },
-      { "name": "시우", "avatar": { "face": "square", "hair": "long", "skin": "#F6C7A0", "hairColor": "#3D4A6B", "top": "#2E2A33", "bg": "#DAD7E2", "extra": "glasses" } }
+      { "name": "지우", "avatar": { "design": "entj-m", "face": "long", "hair": "short", "skin": "#FFD9B8", "hairColor": "#2E2A33", "top": "#8C2F2F", "bg": "#F2D9D9", "extra": "none" } },
+      { "name": "시우", "avatar": { "design": "entj-f", "face": "square", "hair": "long", "skin": "#F6C7A0", "hairColor": "#3D4A6B", "top": "#2E2A33", "bg": "#DAD7E2", "extra": "glasses" } }
     ],
     "endings": { "s": "당신이 인생 공동 대표로 선임됨", "a": "다음 분기에도 만나기로 확정됨", "b": "중간 평가 결과 '보완 필요'", "c": "안건이 '다음에 논의'로 넘어감" },
     "hiddenEnding": ["어제 안건: 이 사람과 계속 만날 것인가.", "결과: 만장일치 가결. 참석자는 나 한 명.", "다음 분기 목표: 자기 웃는 횟수 늘리기.", "측정 방법은 아직 없음. 일단 자주 볼 것."],

@@ -391,7 +391,9 @@ ul,ol { padding:0; list-style:none; }
 
 /* 관계 단계 */
 .bond, .special-days, .bond-result, .challenge-result { display:flex; flex-direction:column; gap:8px; }
-.bond strong { font-size:20px; }
+.bond strong { display:block; font-size:20px; margin-top:4px; }
+.bond-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.special-scene { width:100%; max-width:420px; height:auto; border-radius:18px; }
 .meter { height:10px; border-radius:6px; background:var(--surface-2); overflow:hidden; }
 .meter i { display:block; height:100%; border-radius:6px; background:var(--accent); transition:width .4s; }
 .special-days ul { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
@@ -433,3 +435,4 @@ ul,ol { padding:0; list-style:none; }
 .my-letters strong { flex:0 0 32px; color:var(--accent); font-size:26px; text-align:center; }
 .my-letters span { display:flex; flex-direction:column; gap:2px; font-size:var(--font-small); color:var(--muted); }
 .my-letters b { color:var(--ink); font-size:var(--font-body); }
+.stage-art { align-self:center; width:120px; height:120px; }

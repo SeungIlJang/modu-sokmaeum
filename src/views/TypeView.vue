@@ -53,8 +53,11 @@ function start(special = null) {
     </section>
 
     <section class="card bond">
-      <span class="eyebrow">우리 사이 · {{ stage.id }}단계</span>
-      <strong>{{ stage.name }}</strong>
+      <div class="bond-heading">
+        <div><span class="eyebrow">우리 사이 · {{ stage.id }}단계</span>
+          <strong>{{ stage.name }}</strong></div>
+        <img :src="`./assets/stage-${stage.id}.png`" width="76" height="76" alt="" />
+      </div>
       <div class="meter" role="img" :aria-label="`다음 단계까지 ${progress}%`"><i :style="{ width: `${progress}%` }" /></div>
       <p class="hint">{{ next ? `'${next.name}'까지 ${next.min - record.bond}점. 하루를 보내면 등급만큼 쌓여요.` : '가장 깊은 단계예요.' }} 지금까지 {{ record.days }}일.</p>
       <router-link :to="`/book/${type.id}`" class="button small">모은 속마음 {{ seenCount(type.id) }} / {{ choiceTotal(type.id) }}</router-link>

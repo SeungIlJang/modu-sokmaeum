@@ -1,4 +1,6 @@
-// 조합식 캐릭터. 얼굴형, 머리 모양, 표정, 색을 골라 SVG 글자를 만든다. 그림 파일은 쓰지 않는다.
+import { portrait } from './portrait.js'
+
+// design이 없는 기존 공유 카드에는 이전 조합식 모습을 유지한다.
 // spec: { face, hair, skin, hairColor, top, bg, extra }
 // expression: 'base' | 'happy' | 'sad' | 'angry'
 // 화면(Avatar.vue)과 공유 카드(shareCard.js)가 같은 함수를 쓴다.
@@ -58,6 +60,9 @@ const extras = {
 }
 
 export function avatarSvg(spec, expression = 'base') {
+  if (spec.design) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">${portrait(spec, expression)}</svg>`
+  }
   const hair = hairFront[spec.hair] ? spec.hair : 'short'
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">',
