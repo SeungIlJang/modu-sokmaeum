@@ -1,0 +1,51 @@
+{
+  "name": "modu-sokmaeum",
+  "version": "0.1.0",
+  "private": true,
+  "description": "모두의 속마음 - 16유형과 하루. 16가지 성격유형 중 하나와 하루를 보내는 선택형 놀이.",
+  "homepage": "https://seungiljang.github.io/modu-sokmaeum/",
+  "ads": {
+    "testing": true,
+    "android": {
+      "rewarded": ""
+    },
+    "ios": {
+      "rewarded": ""
+    }
+  },
+  "liveUpdate": {
+    "nativeApi": 1
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test",
+    "validate": "node scripts/validate-content.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "ota:publish": "node scripts/ota-publish.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/share": "^8.0.3",
+    "@capgo/capacitor-updater": "^8.54.11",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

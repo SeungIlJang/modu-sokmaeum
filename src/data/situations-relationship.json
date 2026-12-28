@@ -1,0 +1,1311 @@
+[
+ {
+  "id": "r-morning-ei",
+  "slot": "morning",
+  "axis": "EI",
+  "topic": "contact",
+  "time": "오전 9:40",
+  "text": "어젯밤 상대의 답장이 뚝 끊겼다. 아침이 됐는데도 조용하다.",
+  "choices": [
+   {
+    "id": "r-morning-ei-a",
+    "label": "무슨 일 있어? 전화할게",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "어제 그냥 잠들었어! 지금 받아.",
+      "inner": "궁금해서 전화까지 한다. 이런 관심은 언제나 환영이다.",
+      "score": 2
+     },
+     "I": {
+      "reply": "아, 별일 없어. 전화는 이따가.",
+      "inner": "잠든 것뿐인데 전화가 온다. 설명할 일이 생겼다.",
+      "score": -2
+     }
+    }
+   },
+   {
+    "id": "r-morning-ei-b",
+    "label": "일어나면 천천히 답해",
+    "tags": [
+     "space"
+    ],
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "응? 나 벌써 일어났는데.",
+      "inner": "천천히라니. 안 궁금한가 싶어 살짝 서운하다.",
+      "score": -1
+     },
+     "I": {
+      "reply": "응, 고마워. 좀 이따 답할게.",
+      "inner": "기다려 주는 사람이다. 답장할 마음이 절로 생긴다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-morning-ei-c",
+    "label": "좋은 아침. 잘 잤어?",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "잘 잤어! 자기는?",
+      "inner": "아침 인사는 좋다. 얘기가 더 이어지면 좋겠다.",
+      "score": 1
+     },
+     "I": {
+      "reply": "응, 잘 잤어.",
+      "inner": "가볍게 지나가 준다. 부담이 없다.",
+      "score": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-morning-sn",
+  "slot": "morning",
+  "axis": "SN",
+  "topic": "plans",
+  "time": "오전 10:00",
+  "text": "오늘은 나들이 가는 날. 상대가 묻는다. \"우리 오늘 어디 가?\"",
+  "choices": [
+   {
+    "id": "r-morning-sn-a",
+    "label": "10시 버스, 12시 식물원이야",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "좋아. 그럼 9시 50분까지 정류장.",
+      "inner": "시간과 장소가 다 나왔다. 준비할 게 분명해졌다.",
+      "score": 2
+     },
+     "N": {
+      "reply": "아, 다 정해져 있구나.",
+      "inner": "벌써 다 알아 버렸다. 설렐 틈이 없다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-morning-sn-b",
+    "label": "비밀. 도착하면 알게 돼",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "신발은 뭘 신어야 하는데?",
+      "inner": "어딘지 모르면 챙길 수가 없다. 답답하다.",
+      "score": -2
+     },
+     "N": {
+      "reply": "뭐야, 궁금해! 힌트 하나만.",
+      "inner": "가는 내내 상상할 거리가 생겼다. 벌써 재밌다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-morning-sn-c",
+    "label": "식물원. 나머지는 가서 보자",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "응. 점심은 근처에서 찾자.",
+      "inner": "큰 줄기는 알았다. 나머지가 조금 마음에 걸린다.",
+      "score": 0
+     },
+     "N": {
+      "reply": "식물원 좋다. 가서 정하자.",
+      "inner": "하나만 정해져 있다. 나머지는 열려 있어 좋다.",
+      "score": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-morning-tf",
+  "slot": "morning",
+  "axis": "TF",
+  "topic": "contact",
+  "time": "오전 11:20",
+  "text": "상대가 아침에 보낸 긴 메시지를 세 시간 지나서야 봤다.",
+  "choices": [
+   {
+    "id": "r-morning-tf-a",
+    "label": "회의 중이었어. 지금 다 읽었어",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "그랬구나. 그럼 두 번째 얘기부터 답해 줘.",
+      "inner": "늦은 이유가 분명하다. 그럼 됐다.",
+      "score": 2
+     },
+     "F": {
+      "reply": "응, 바빴구나.",
+      "inner": "이유는 알겠다. 그런데 미안하다는 말은 없다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-morning-tf-b",
+    "label": "많이 기다렸지. 미안해",
+    "tags": [
+     "feel"
+    ],
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "괜찮아. 근데 무슨 일 있었어?",
+      "inner": "사과는 받았다. 왜 늦었는지는 아직 모른다.",
+      "score": 0
+     },
+     "F": {
+      "reply": "조금 기다렸어. 이제 괜찮아.",
+      "inner": "기다린 마음을 먼저 알아준다. 서운함이 녹는다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-morning-tf-c",
+    "label": "이따 볼게",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "이따가 언제인데?",
+      "inner": "기약이 없다. 그러면 계획을 세울 수가 없다.",
+      "score": -1
+     },
+     "F": {
+      "reply": "응, 알겠어.",
+      "inner": "세 시간을 기다렸는데 또 이따다. 마음이 식는다.",
+      "score": -2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-morning-jp",
+  "slot": "morning",
+  "axis": "JP",
+  "topic": "money",
+  "time": "오전 10:30",
+  "text": "이번 달 데이트 비용 얘기가 나왔다. 지난달엔 꽤 많이 썼다.",
+  "choices": [
+   {
+    "id": "r-morning-jp-a",
+    "label": "한 달 예산을 정해서 쓰자",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "좋아. 표로 만들어서 보낼게.",
+      "inner": "기준이 생긴다. 마음이 편안해진다.",
+      "score": 2
+     },
+     "P": {
+      "reply": "예산…? 벌써 숨이 막히는데.",
+      "inner": "즐거운 일에 한도가 생겼다. 재미가 반으로 줄었다.",
+      "score": -2
+     }
+    }
+   },
+   {
+    "id": "r-morning-jp-b",
+    "label": "쓰고 싶을 때 쓰는 게 재미지",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "그러다 월말에 또 놀랄걸.",
+      "inner": "기준 없이 쓰면 지난달과 똑같다. 불안하다.",
+      "score": -2
+     },
+     "P": {
+      "reply": "그치! 좋은 건 그날 정해지는 거야.",
+      "inner": "마음이 통한다. 이번 달도 신나겠다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-morning-jp-c",
+    "label": "큰 것만 미리 정해 두자",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "응. 큰 것부터 적어 볼게.",
+      "inner": "전부는 아니어도 틀은 생겼다. 그 정도면 좋다.",
+      "score": 1
+     },
+     "P": {
+      "reply": "그 정도는 괜찮아.",
+      "inner": "작은 건 자유다. 그러면 버틸 만하다.",
+      "score": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-noon-ei",
+  "slot": "noon",
+  "axis": "EI",
+  "topic": "plans",
+  "time": "오후 12:20",
+  "text": "주말 계획을 세우는 중. 상대는 이번 주 내내 일이 많았다.",
+  "choices": [
+   {
+    "id": "r-noon-ei-a",
+    "label": "친구들 불러서 다 같이 놀자",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "좋아! 누구누구 부를까?",
+      "inner": "사람들 만나면 피로가 풀린다. 벌써 기운이 난다.",
+      "score": 2
+     },
+     "I": {
+      "reply": "어… 이번 주말에?",
+      "inner": "쉬어야 하는 주말에 사람이 늘었다. 벌써 피곤하다.",
+      "score": -2
+     }
+    }
+   },
+   {
+    "id": "r-noon-ei-b",
+    "label": "토요일은 각자 쉬고 일요일에 봐",
+    "tags": [
+     "space"
+    ],
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "토요일엔 혼자 뭐 하라고.",
+      "inner": "하루를 통째로 혼자 보내라니. 심심해서 더 지친다.",
+      "score": -2
+     },
+     "I": {
+      "reply": "그게 좋겠다. 일요일에 봐.",
+      "inner": "혼자 채우는 하루를 먼저 챙겨 준다. 고맙다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-noon-ei-c",
+    "label": "둘이서 조용히 영화 보자",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "영화 좋지. 끝나고 어디 갈까?",
+      "inner": "나쁘지 않다. 조금 더 북적여도 좋았겠다.",
+      "score": 0
+     },
+     "I": {
+      "reply": "응, 그게 딱 좋아.",
+      "inner": "말을 많이 안 해도 되는 약속이다. 편하다.",
+      "score": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-noon-sn",
+  "slot": "noon",
+  "axis": "SN",
+  "topic": "money",
+  "time": "오후 12:40",
+  "text": "상대가 묻는다. \"우리 같이 모으는 통장 하나 만들까?\"",
+  "choices": [
+   {
+    "id": "r-noon-sn-a",
+    "label": "한 달에 얼마씩 넣을지 정하자",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "5만 원씩 어때? 매달 1일에.",
+      "inner": "숫자가 나오니 진짜가 됐다. 든든하다.",
+      "score": 2
+     },
+     "N": {
+      "reply": "숫자부터야? 뭐 할지도 안 정했는데.",
+      "inner": "꿈을 꺼냈는데 계산기가 나왔다. 김이 샌다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-noon-sn-b",
+    "label": "모아서 뭐 할지부터 상상하자",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "그건 모이면 정해도 되잖아.",
+      "inner": "아직 0원인데 쓸 곳부터 정한다. 순서가 이상하다.",
+      "score": -1
+     },
+     "N": {
+      "reply": "오로라 보러 가기! 아니면 작은 책방!",
+      "inner": "통장 하나에 미래가 열 개 생겼다. 신난다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-noon-sn-c",
+    "label": "좋아. 통장 이름은 뭐라고 짓지?",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "이름은 아무거나. 이율부터 보자.",
+      "inner": "이름이 왜 중요한지 모르겠다. 귀엽긴 하다.",
+      "score": 0
+     },
+     "N": {
+      "reply": "이름! 그거 중요하지. 후보 세 개 있어.",
+      "inner": "이름부터 짓는 사람이다. 말이 통한다.",
+      "score": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-noon-tf",
+  "slot": "noon",
+  "axis": "TF",
+  "topic": "money",
+  "time": "오후 1:10",
+  "text": "상대가 큰맘 먹고 비싼 의자를 샀다. \"나 잘 산 걸까?\"",
+  "choices": [
+   {
+    "id": "r-noon-tf-a",
+    "label": "하루 여덟 시간 앉잖아. 잘 샀어",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "그치. 시간으로 나누면 싼 거야.",
+      "inner": "근거 있는 칭찬이다. 믿을 수 있다.",
+      "score": 2
+     },
+     "F": {
+      "reply": "그렇지? 다행이다.",
+      "inner": "잘 샀다는 말에 마음이 놓인다.",
+      "score": 1
+     }
+    }
+   },
+   {
+    "id": "r-noon-tf-b",
+    "label": "갖고 싶던 거잖아. 기쁘겠다",
+    "tags": [
+     "feel"
+    ],
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "기쁜 거 말고, 잘 산 거냐고.",
+      "inner": "물어본 건 판단인데 기분이 돌아왔다.",
+      "score": -1
+     },
+     "F": {
+      "reply": "응! 사실 석 달을 고민했어.",
+      "inner": "산 물건보다 내 마음을 봐 준다. 그게 좋다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-noon-tf-c",
+    "label": "좀 비싸긴 하다. 환불은 돼?",
+    "tags": [
+     "fix"
+    ],
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "되긴 해. 근데 왜 환불이야?",
+      "inner": "비싸다는 건 사실이다. 환불까지 갈 근거는 없다.",
+      "score": 0
+     },
+     "F": {
+      "reply": "…환불할까 봐.",
+      "inner": "큰맘 먹은 게 한마디에 쪼그라들었다. 속상하다.",
+      "score": -2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-noon-jp",
+  "slot": "noon",
+  "axis": "JP",
+  "topic": "contact",
+  "time": "오후 12:10",
+  "text": "상대는 오늘 종일 바쁜 날이다. 연락을 어떻게 할지 얘기 중이다.",
+  "choices": [
+   {
+    "id": "r-noon-jp-a",
+    "label": "12시 반에 내가 전화할게",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "좋아. 그 시간은 비워 둘게.",
+      "inner": "시간이 정해졌다. 하루가 정리된다.",
+      "score": 2
+     },
+     "P": {
+      "reply": "그때 뭐 하고 있을지 모르는데.",
+      "inner": "정해진 시간에 묶였다. 벌써 놓칠 것 같다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-noon-jp-b",
+    "label": "틈날 때 아무 때나 보내",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "아무 때나가 제일 어려워.",
+      "inner": "언제 보낼지 내가 정해야 한다. 일이 하나 늘었다.",
+      "score": -1
+     },
+     "P": {
+      "reply": "오, 좋아. 생각날 때마다 보낼게.",
+      "inner": "시간에 안 묶인다. 그래서 더 자주 보내게 된다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-noon-jp-c",
+    "label": "저녁에 몰아서 얘기하자",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "응. 저녁 8시쯤으로 알고 있을게.",
+      "inner": "낮은 일에 집중하면 된다. 깔끔하다.",
+      "score": 1
+     },
+     "P": {
+      "reply": "저녁까지 참으라고?",
+      "inner": "지금 생긴 얘기는 지금 하고 싶다. 식으면 맛없다.",
+      "score": -1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-afternoon-ei",
+  "slot": "afternoon",
+  "axis": "EI",
+  "topic": "money",
+  "time": "오후 3:10",
+  "text": "상대가 상여금을 받았다. \"오늘은 내가 살게. 뭐 할까?\"",
+  "choices": [
+   {
+    "id": "r-afternoon-ei-a",
+    "label": "친구들도 불러서 크게 먹자",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "좋지! 지금 단체방에 올린다.",
+      "inner": "좋은 일은 여럿이 나눠야 제맛이다.",
+      "score": 2
+     },
+     "I": {
+      "reply": "어… 둘이 먹으려고 했는데.",
+      "inner": "축하 자리가 행사로 커졌다. 기운이 빠진다.",
+      "score": -2
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-ei-b",
+    "label": "둘이서 좋은 데 가자",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "그래! 맛있는 데 찾아볼게.",
+      "inner": "둘도 좋다. 조금 더 시끌벅적했으면 싶긴 하다.",
+      "score": 0
+     },
+     "I": {
+      "reply": "응. 가고 싶던 데 있어.",
+      "inner": "둘이서 조용히 축하한다. 내가 바라던 그대로다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-ei-c",
+    "label": "아껴 둬. 마음만 받을게",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "에이, 사 주고 싶었는데.",
+      "inner": "기분 내려던 참에 김이 빠졌다.",
+      "score": -1
+     },
+     "I": {
+      "reply": "그래도 사 주고 싶었는데.",
+      "inner": "모처럼 낸 용기가 돌아왔다. 조금 머쓱하다.",
+      "score": -1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-afternoon-sn",
+  "slot": "afternoon",
+  "axis": "SN",
+  "topic": "affection",
+  "time": "오후 2:30",
+  "text": "상대가 묻는다. \"자기는 내 어디가 좋아?\"",
+  "choices": [
+   {
+    "id": "r-afternoon-sn-a",
+    "label": "내 물부터 따라 주는 거",
+    "tags": [
+     "notice"
+    ],
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "그런 것도 보고 있었어?",
+      "inner": "실제로 한 일을 짚어 준다. 진짜로 봤다는 뜻이다.",
+      "score": 2
+     },
+     "N": {
+      "reply": "물…? 그게 제일이야?",
+      "inner": "틀린 말은 아니다. 조금 더 큰 얘기를 기대했다.",
+      "score": 0,
+      "override": {
+       "ENFJ": "물…? 그게 제일이야?",
+       "ENFP": "물…? 그게 제일이야?"
+      }
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-sn-b",
+    "label": "같이 있으면 딴 세상 같아",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "딴 세상? 여기 카페인데.",
+      "inner": "좋은 말 같은데 손에 잡히지 않는다.",
+      "score": -1
+     },
+     "N": {
+      "reply": "나도 그래. 시간이 다르게 흘러.",
+      "inner": "딱 그 느낌을 말로 해 준다. 마음이 벅차다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-sn-c",
+    "label": "그냥 다 좋아",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "다, 라면 예를 들어서?",
+      "inner": "다 좋다는 말은 아무것도 안 고른 말이다.",
+      "score": -1
+     },
+     "N": {
+      "reply": "그냥이라니. 성의가 없잖아.",
+      "inner": "이야기가 시작되기도 전에 끝났다.",
+      "score": -1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-afternoon-tf",
+  "slot": "afternoon",
+  "axis": "TF",
+  "topic": "plans",
+  "time": "오후 2:00",
+  "text": "급한 일이 생겼다. 오늘 저녁 약속을 미뤄야 한다고 말해야 한다.",
+  "choices": [
+   {
+    "id": "r-afternoon-tf-a",
+    "label": "일이 생겼어. 토요일 2시 어때?",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "알겠어. 토요일 2시로 바꿔 둘게.",
+      "inner": "이유와 대안이 같이 왔다. 문제없다.",
+      "score": 2
+     },
+     "F": {
+      "reply": "응… 토요일에 보자.",
+      "inner": "날짜는 바로 나오는데 아쉽다는 말이 없다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-tf-b",
+    "label": "정말 미안해. 나도 보고 싶었어",
+    "tags": [
+     "feel"
+    ],
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "괜찮아. 그럼 언제로 옮길까?",
+      "inner": "마음은 알겠다. 날짜가 빠졌다.",
+      "score": 0
+     },
+     "F": {
+      "reply": "아쉽지만 괜찮아. 일 잘 끝내.",
+      "inner": "같은 마음이었다는 걸 알았다. 그거면 충분하다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-tf-c",
+    "label": "미안, 다음에 보자",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "다음이 언제야. 날짜를 줘.",
+      "inner": "다음이라는 날은 달력에 없다.",
+      "score": -2
+     },
+     "F": {
+      "reply": "응, 알겠어.",
+      "inner": "너무 가볍게 미뤄졌다. 나만 기다린 것 같다.",
+      "score": -1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-afternoon-jp",
+  "slot": "afternoon",
+  "axis": "JP",
+  "topic": "conflict",
+  "time": "오후 3:30",
+  "text": "상대가 30분 늦었다. 저 멀리서 헐레벌떡 뛰어온다.",
+  "choices": [
+   {
+    "id": "r-afternoon-jp-a",
+    "label": "다음엔 출발할 때 연락 줘",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "응, 미안. 다음부턴 꼭 그럴게.",
+      "inner": "늦은 건 내 잘못이다. 규칙이 생기니 오히려 낫다.",
+      "score": 2
+     },
+     "P": {
+      "reply": "알겠어… 숨 좀 돌리고.",
+      "inner": "뛰어왔는데 규칙부터 받았다. 기가 죽는다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-jp-b",
+    "label": "괜찮아, 덕분에 구경 잘했어",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "아니야, 30분이나 늦었는데.",
+      "inner": "그냥 넘어가니 더 찜찜하다. 늦은 건 늦은 거다.",
+      "score": -1
+     },
+     "P": {
+      "reply": "진짜? 살았다. 뭐 구경했어?",
+      "inner": "혼날 줄 알았는데 웃어 준다. 이 사람 최고다.",
+      "score": 2,
+      "override": {
+       "ISTP": "살았다",
+       "ESTP": "살았다! 🔥"
+      }
+     }
+    }
+   },
+   {
+    "id": "r-afternoon-jp-c",
+    "label": "왜 늦었는지부터 말해 봐",
+    "tags": [
+     "probe"
+    ],
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "버스를 한 대 놓쳤어. 내 실수야.",
+      "inner": "물을 만하다. 설명하면 되는 일이다.",
+      "score": 0,
+      "override": {
+       "ISFJ": "버스를 한 대 놓쳤어. 내 실수야…",
+       "ESFJ": "버스를 한 대 놓쳤어. 내 실수야…",
+       "ENFJ": "버스를 한 대 놓쳤어. 내 실수야…"
+      }
+     },
+     "P": {
+      "reply": "그게… 이것저것 하다 보니.",
+      "inner": "이유가 딱히 없는데 이유를 대야 한다. 진땀이 난다.",
+      "score": -2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-evening-ei",
+  "slot": "evening",
+  "axis": "EI",
+  "topic": "conflict",
+  "time": "오후 7:40",
+  "text": "저녁을 먹다 말다툼이 났다. 상대가 입을 다물었다.",
+  "choices": [
+   {
+    "id": "r-evening-ei-a",
+    "label": "지금 다 얘기하고 풀자",
+    "tags": [
+     "probe"
+    ],
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "좋아. 나도 할 말 많아.",
+      "inner": "말로 풀어야 풀린다. 미뤄 두면 더 답답하다.",
+      "score": 2
+     },
+     "I": {
+      "reply": "지금은… 말이 안 나와.",
+      "inner": "생각이 엉켜 있는데 말을 재촉한다. 더 닫힌다.",
+      "score": -2
+     }
+    }
+   },
+   {
+    "id": "r-evening-ei-b",
+    "label": "정리되면 말해 줘. 기다릴게",
+    "tags": [
+     "space"
+    ],
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "기다린다고? 지금 얘기해.",
+      "inner": "말을 안 하고 두면 속에서 더 커진다. 답답하다.",
+      "score": -2
+     },
+     "I": {
+      "reply": "…고마워. 조금만 시간 줘.",
+      "inner": "정리할 시간을 준다. 다시 말할 용기가 생긴다.",
+      "score": 2,
+      "override": {
+       "ISFJ": "…고마워. 조금만 시간 줘."
+      }
+     }
+    }
+   },
+   {
+    "id": "r-evening-ei-c",
+    "label": "일단 걷자. 말은 안 해도 돼",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "걷는 건 좋은데, 말은 하자.",
+      "inner": "같이 있는 건 좋다. 조용한 건 여전히 어렵다.",
+      "score": -1
+     },
+     "I": {
+      "reply": "응. 걷자.",
+      "inner": "옆에 있되 말은 안 시킨다. 그게 고맙다.",
+      "score": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-evening-sn",
+  "slot": "evening",
+  "axis": "SN",
+  "topic": "conflict",
+  "time": "오후 6:50",
+  "text": "상대가 조심스레 말한다. \"자기 요즘 좀 달라진 것 같아.\"",
+  "choices": [
+   {
+    "id": "r-evening-sn-a",
+    "label": "언제 그렇게 느꼈어?",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "지난주 목요일. 답장이 하루 걸렸어.",
+      "inner": "있었던 일을 말할 수 있다. 얘기가 된다.",
+      "score": 2,
+      "override": {
+       "ESFP": "지난주 목요일. 답장이 하루 걸렸어.",
+       "ESFJ": "지난주 목요일. 답장이 하루 걸렸어.",
+       "ISFJ": "지난주 목요일. 답장이 하루 걸렸어.",
+       "ESTP": "지난주 목요일.",
+       "ISFP": "지난주 목요일. 답장이 하루 걸렸어…"
+      }
+     },
+     "N": {
+      "reply": "딱 언제라기보다… 느낌이 그래.",
+      "inner": "분위기를 말했는데 날짜를 묻는다. 설명이 막힌다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-evening-sn-b",
+    "label": "우리가 어디로 가는 것 같아?",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "어디로라니. 난 지난주 얘기 중인데.",
+      "inner": "작은 일을 말했는데 얘기가 너무 커졌다.",
+      "score": -2
+     },
+     "N": {
+      "reply": "그걸 같이 얘기해 보고 싶었어.",
+      "inner": "겉이 아니라 흐름을 본다. 통하는 사람이다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-evening-sn-c",
+    "label": "미안. 내가 더 잘할게",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "뭘 어떻게 잘할 건데?",
+      "inner": "무엇을 고칠지가 없다. 다음 주에도 같을 것 같다.",
+      "score": -1
+     },
+     "N": {
+      "reply": "응, 고마워.",
+      "inner": "마음은 받았다. 얘기는 더 깊어지지 못했다.",
+      "score": 0,
+      "override": {
+       "ENFP": "응, 고마워.",
+       "ENFJ": "응, 고마워.",
+       "ENTP": "응, 고마워."
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-evening-tf",
+  "slot": "evening",
+  "axis": "TF",
+  "topic": "affection",
+  "time": "오후 7:10",
+  "text": "저녁을 먹다 상대가 묻는다. \"자기는 왜 나랑 만나?\"",
+  "choices": [
+   {
+    "id": "r-evening-tf-a",
+    "label": "말이 통하고 같이 있으면 편해서",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "이유가 분명하네. 나도 비슷해.",
+      "inner": "이유가 있는 마음은 오래간다. 믿음이 간다.",
+      "score": 2
+     },
+     "F": {
+      "reply": "편해서? 응, 그것도 좋지.",
+      "inner": "맞는 말이다. 조금 더 뜨거운 말을 기다렸다.",
+      "score": 0,
+      "override": {
+       "ESFP": "편해서? 응, 그것도 좋지.",
+       "ENFP": "편해서? 응, 그것도 좋지.",
+       "ESFJ": "편해서? 응, 그것도 좋지.",
+       "ENFJ": "편해서? 응, 그것도 좋지."
+      }
+     }
+    }
+   },
+   {
+    "id": "r-evening-tf-b",
+    "label": "이유 없어. 그냥 자기라서",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "이유가 없으면 불안한데.",
+      "inner": "이유 없는 건 없어질 때도 이유가 없다.",
+      "score": -2
+     },
+     "F": {
+      "reply": "…그 말 저장해 둘래.",
+      "inner": "조건이 없다는 말이다. 오늘 잠은 다 잤다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-evening-tf-c",
+    "label": "글쎄, 생각 안 해 봤는데",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "그럼 지금 생각해 봐.",
+      "inner": "모른다는 건 답이 아니다. 기다려 보겠다.",
+      "score": -1
+     },
+     "F": {
+      "reply": "아, 그렇구나.",
+      "inner": "한 번도 생각 안 해 봤다니. 밥이 안 넘어간다.",
+      "score": -2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-evening-jp",
+  "slot": "evening",
+  "axis": "JP",
+  "topic": "affection",
+  "time": "오후 6:30",
+  "text": "저녁 먹으러 가는 길. 상대가 꽃집 앞에서 걸음을 늦춘다.",
+  "choices": [
+   {
+    "id": "r-evening-jp-a",
+    "label": "지금 한 다발 사 줄게",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "지금? 들고 식당 가야 하는데.",
+      "inner": "마음은 고맙다. 꽃 둘 자리부터 걱정된다.",
+      "score": 0
+     },
+     "P": {
+      "reply": "진짜? 저 노란 걸로!",
+      "inner": "지나가다 생긴 선물이다. 이런 게 제일 좋다.",
+      "score": 2,
+      "override": {
+       "ISTP": "저 노란 걸로",
+       "ESTP": "저 노란 걸로! 🔥"
+      }
+     }
+    }
+   },
+   {
+    "id": "r-evening-jp-b",
+    "label": "기념일에 예약해 둔 게 있어",
+    "tags": [
+     "notice"
+    ],
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "벌써 예약했어? 날짜는 언제야?",
+      "inner": "미리 준비하는 사람이다. 마음을 놓아도 되겠다.",
+      "score": 2
+     },
+     "P": {
+      "reply": "기념일은 멀었잖아. 오늘은?",
+      "inner": "좋은 얘기다. 그런데 지금 이 꽃이 눈앞에 있다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-evening-jp-c",
+    "label": "꽃은 금방 시들잖아",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "그건 그런데, 말을 그렇게 하냐.",
+      "inner": "틀린 말은 아니다. 듣고 싶던 말도 아니다.",
+      "score": -1
+     },
+     "P": {
+      "reply": "시드니까 지금 예쁜 거지.",
+      "inner": "오늘의 기분이 한마디에 꺾였다.",
+      "score": -2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-night-ei",
+  "slot": "night",
+  "axis": "EI",
+  "topic": "affection",
+  "time": "오후 10:40",
+  "text": "집에 돌아온 밤. 상대가 메시지를 보낸다. \"오늘 즐거웠어.\"",
+  "choices": [
+   {
+    "id": "r-night-ei-a",
+    "label": "나도! 목소리 듣게 전화해",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "지금 건다! 받아!",
+      "inner": "하루가 끝났는데 더 얘기할 수 있다. 신난다.",
+      "score": 2
+     },
+     "I": {
+      "reply": "전화는 내일 하면 안 될까.",
+      "inner": "즐거웠다. 그래서 지금은 혼자 곱씹고 싶다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-night-ei-b",
+    "label": "나도. 푹 쉬고 내일 얘기하자",
+    "tags": [
+     "space"
+    ],
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "벌써 끝이야? 아쉬운데.",
+      "inner": "할 말이 아직 남았는데 문이 닫혔다.",
+      "score": -1
+     },
+     "I": {
+      "reply": "응, 잘 자. 내일 봐.",
+      "inner": "오늘을 딱 좋게 접어 준다. 편안하다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-night-ei-c",
+    "label": "긴 답장 쓰는 중. 조금만",
+    "axis": "EI",
+    "variants": {
+     "E": {
+      "reply": "길게? 기대할게. 빨리 보내 줘!",
+      "inner": "답이 온다는 건 좋다. 기다리는 건 어렵다.",
+      "score": 0
+     },
+     "I": {
+      "reply": "천천히 써. 기다릴게.",
+      "inner": "글로 오는 마음은 여러 번 읽을 수 있다.",
+      "score": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-night-sn",
+  "slot": "night",
+  "axis": "SN",
+  "topic": "contact",
+  "time": "오후 11:00",
+  "text": "밤. 상대가 사진 한 장을 보냈다. 가로등 사진이고 설명은 없다.",
+  "choices": [
+   {
+    "id": "r-night-sn-a",
+    "label": "어디야? 집 가는 길이야?",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "응. 집 앞 골목. 5분 남았어.",
+      "inner": "물어본 것에 답하면 된다. 간단해서 좋다.",
+      "score": 2
+     },
+     "N": {
+      "reply": "응, 가는 길이야.",
+      "inner": "장소를 보낸 게 아니다. 기분을 보낸 거였다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-night-sn-b",
+    "label": "가로등이 달 흉내 내는 중이네",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "그냥 가로등인데.",
+      "inner": "사진은 사진이다. 무슨 답을 해야 할지 모르겠다.",
+      "score": -1
+     },
+     "N": {
+      "reply": "그치! 나도 그 생각 했어!",
+      "inner": "설명 안 해도 같은 걸 본다. 소름이 돋는다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-night-sn-c",
+    "label": "예쁘다. 조심히 들어가",
+    "axis": "SN",
+    "variants": {
+     "S": {
+      "reply": "응. 도착하면 말할게.",
+      "inner": "걱정해 주는 말이다. 고맙다.",
+      "score": 1
+     },
+     "N": {
+      "reply": "응, 들어가서 연락할게.",
+      "inner": "다정하다. 사진 얘기는 조금 더 하고 싶었다.",
+      "score": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-night-tf",
+  "slot": "night",
+  "axis": "TF",
+  "topic": "conflict",
+  "time": "오후 10:20",
+  "text": "낮에 한 농담이 걸렸나 보다. 상대의 메시지. \"아까 그 말 좀 그랬어.\"",
+  "choices": [
+   {
+    "id": "r-night-tf-a",
+    "label": "어떤 말이 걸렸어? 고칠게",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "내 요리 얘기. 그건 농담으로 안 들려.",
+      "inner": "무엇이 문제인지 묻는다. 고쳐질 것 같다.",
+      "score": 2,
+      "override": {
+       "ESTP": "내 요리 얘기. 그건 농담으로 안 들려.",
+       "ENTP": "내 요리 얘기. 그건 농담으로 안 들려."
+      }
+     },
+     "F": {
+      "reply": "그걸 꼭 내가 짚어 줘야 해?",
+      "inner": "미안하다는 말보다 질문이 먼저 왔다.",
+      "score": -1
+     }
+    }
+   },
+   {
+    "id": "r-night-tf-b",
+    "label": "상처 줬구나. 정말 미안해",
+    "tags": [
+     "feel"
+    ],
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "응. 뭐가 문제였는지는 알아?",
+      "inner": "사과는 받았다. 같은 일이 또 생길지는 모르겠다.",
+      "score": 0,
+      "override": {
+       "ESTP": "응. 뭐가 문제였는지는 알아?"
+      }
+     },
+     "F": {
+      "reply": "…응. 말해 줘서 고마워.",
+      "inner": "내 마음부터 봐 준다. 굳었던 게 풀린다.",
+      "score": 2,
+      "override": {
+       "ESFP": "…응. 말해 줘서 고마워… 🥺",
+       "ENFP": "…응. 말해 줘서 고마워… 🥲",
+       "ENFJ": "…응. 말해 줘서 고마워."
+      }
+     }
+    }
+   },
+   {
+    "id": "r-night-tf-c",
+    "label": "농담이었는데 왜 그래",
+    "axis": "TF",
+    "variants": {
+     "T": {
+      "reply": "농담인지는 듣는 쪽이 정해.",
+      "inner": "문제를 말했는데 내 탓이 됐다. 말이 안 된다.",
+      "score": -1
+     },
+     "F": {
+      "reply": "그래, 내가 예민한 거지.",
+      "inner": "아픈 걸 말했는데 예민한 사람이 됐다.",
+      "score": -2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "r-night-jp",
+  "slot": "night",
+  "axis": "JP",
+  "topic": "plans",
+  "time": "오후 10:00",
+  "text": "상대가 묻는다. \"이번 주말에 우리 집에 놀러 올래?\"",
+  "choices": [
+   {
+    "id": "r-night-jp-a",
+    "label": "좋아. 토요일 3시에 갈게",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "3시 좋아. 그 전에 청소해 둘게.",
+      "inner": "시간이 정해졌다. 준비할 수 있다.",
+      "score": 2
+     },
+     "P": {
+      "reply": "오, 그래. 3시쯤 봐.",
+      "inner": "와 준다니 좋다. 3시가 벌써 숙제처럼 느껴진다.",
+      "score": 0
+     }
+    }
+   },
+   {
+    "id": "r-night-jp-b",
+    "label": "응! 눈 떠지면 갈게",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "눈이 몇 시에 떠지는데.",
+      "inner": "언제 올지 모르면 하루 종일 대기다.",
+      "score": -2
+     },
+     "P": {
+      "reply": "좋아! 나도 눈 떠지면 문 열어 둘게.",
+      "inner": "시간 약속 없는 약속이다. 제일 편하다.",
+      "score": 2
+     }
+    }
+   },
+   {
+    "id": "r-night-jp-c",
+    "label": "가서 뭐 할지 목록 짜 올게",
+    "axis": "JP",
+    "variants": {
+     "J": {
+      "reply": "좋다. 나도 몇 개 적어 둘게.",
+      "inner": "뭘 할지 미리 안다. 기대가 된다.",
+      "score": 1
+     },
+     "P": {
+      "reply": "목록까지? 그냥 와서 놀자.",
+      "inner": "놀러 오는데 일정표가 따라온다. 부담스럽다.",
+      "score": -2
+     }
+    }
+   }
+  ]
+ }
+]

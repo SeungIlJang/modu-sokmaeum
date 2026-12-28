@@ -1,0 +1,18 @@
+{
+  "m": {
+    "label": "남자 모습",
+    "rules": [
+      { "tag": "praise", "name": "인정받고 싶은 마음", "score": 1, "inner": "인정받으니 어깨가 올라간다." },
+      { "tag": "space", "name": "혼자만의 동굴", "score": 1, "inner": "캐묻지 않으니 숨통이 트인다." },
+      { "tag": "probe", "name": "추궁 알레르기", "score": -1, "inner": "꼬치꼬치 물으면 말이 더 줄어든다." }
+    ]
+  },
+  "f": {
+    "label": "여자 모습",
+    "rules": [
+      { "tag": "notice", "name": "사소한 것의 힘", "score": 1, "inner": "사소한 걸 기억해 준 게 오래 남는다." },
+      { "tag": "feel", "name": "마음 먼저", "score": 1, "inner": "마음부터 알아주니 든든하다." },
+      { "tag": "fix", "name": "해결책은 나중에", "score": -1, "inner": "답보다 '그랬구나'가 먼저였으면." }
+    ]
+  }
+}

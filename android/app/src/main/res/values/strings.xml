@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">모두의 속마음</string>
+    <string name="title_activity_main">모두의 속마음</string>
+    <string name="package_name">com.moduseries.sokmaeum</string>
+    <string name="custom_url_scheme">com.moduseries.sokmaeum</string>
+    <!-- Google이 공개한 테스트용 AdMob 앱 ID. 수익이 나지 않는다. 배포 전에 실제 앱 ID로 바꾼다. -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

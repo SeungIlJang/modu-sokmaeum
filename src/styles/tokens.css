@@ -1,0 +1,75 @@
+/* 색과 크기. 밝은 화면이 기본이고, 기기가 어두운 화면이면(또는 정보 화면에서 '어둡게'를 고르면) 아래 값으로 바뀐다. */
+:root {
+  --bg:#FFF6F0;
+  --surface:#FFFFFF;
+  --surface-2:#FBE9DF;
+  --ink:#2A2230;
+  --muted:#6F6576;
+  --line:#EBD8CD;
+  --accent:#C83E23;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#FCE0D6;
+  --inner:#3A2A4D;
+  --inner-ink:#F7EEFF;
+  --inner-tag:#D9C2F5;
+  --good:#1B7F53;
+  --bad:#B93026;
+  --shadow:0 6px 20px #5a2f1f14;
+  --grade-s:#C83E23;
+  --grade-a:#B26A00;
+  --grade-b:#2F6F8F;
+  --grade-c:#6F6576;
+  --radius:18px;
+  --font-body:17px;
+  --font-small:14px;
+  --font-title:24px;
+  color-scheme:light;
+}
+
+:root[data-theme="dark"] {
+  --bg:#1C1820;
+  --surface:#2A2430;
+  --surface-2:#362D3E;
+  --ink:#F6EEF2;
+  --muted:#BCB0C3;
+  --line:#4A4052;
+  --accent:#FF8E70;
+  --accent-ink:#2A1510;
+  --accent-soft:#4A2B24;
+  --inner:#E9DBFF;
+  --inner-ink:#2A1F3A;
+  --inner-tag:#5B4780;
+  --good:#6FD6A4;
+  --bad:#FF8F85;
+  --shadow:0 6px 20px #0006;
+  --grade-s:#FF8E70;
+  --grade-a:#F2B65C;
+  --grade-b:#86C5E3;
+  --grade-c:#BCB0C3;
+  color-scheme:dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#1C1820;
+    --surface:#2A2430;
+    --surface-2:#362D3E;
+    --ink:#F6EEF2;
+    --muted:#BCB0C3;
+    --line:#4A4052;
+    --accent:#FF8E70;
+    --accent-ink:#2A1510;
+    --accent-soft:#4A2B24;
+    --inner:#E9DBFF;
+    --inner-ink:#2A1F3A;
+    --inner-tag:#5B4780;
+    --good:#6FD6A4;
+    --bad:#FF8F85;
+    --shadow:0 6px 20px #0006;
+    --grade-s:#FF8E70;
+    --grade-a:#F2B65C;
+    --grade-b:#86C5E3;
+    --grade-c:#BCB0C3;
+    color-scheme:dark;
+  }
+}

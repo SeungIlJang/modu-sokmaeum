@@ -1,0 +1,31 @@
+{
+  "startAffinity": 50,
+  "affinityPerPoint": 5,
+  "minAffinity": 0,
+  "maxAffinity": 100,
+  "earlyEndAt": 20,
+  "conditionMultiplier": 2,
+  "undoPerDay": 1,
+  "principlesPerLetter": 3,
+  "principleUnlockScore": 2,
+  "revealDelayMs": 900,
+  "grades": [
+    { "id": "s", "min": 80, "label": "천생연분" },
+    { "id": "a", "min": 60, "label": "꽤 잘 통함" },
+    { "id": "b", "min": 40, "label": "알아가는 중" },
+    { "id": "c", "min": 0, "label": "오늘은 여기까지" }
+  ],
+  "limits": {
+    "situationText": 60,
+    "choiceLabel": 20,
+    "reply": 40,
+    "inner": 50,
+    "innerSentences": 2
+  },
+  "balance": {
+    "bestAtLeast": 80,
+    "worstAtMost": 39,
+    "randomAverageMin": 40,
+    "randomAverageMax": 60
+  }
+}
