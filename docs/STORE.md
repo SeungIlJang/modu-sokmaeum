@@ -27,3 +27,8 @@
 
 ## 광고
 보상형 광고만 있습니다(되돌리기, 숨겨진 엔딩 열기). 전면 광고와 배너는 없습니다.
+
+## 개인정보처리방침
+https://seungiljang.github.io/modu-sokmaeum/privacy.html
+
+원본은 `public/privacy.html` 이고, main 에 올리면 위 주소에 게시됩니다. 처리하는 정보가 바뀌면 이 파일을 먼저 고치고 시행일을 바꿉니다.

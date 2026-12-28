@@ -4,6 +4,7 @@ import { book, resetBook, setTheme } from '../stores/book.js'
 import VersionLine from '../components/VersionLine.vue'
 
 const version = __APP_VERSION__
+const privacyUrl = `${__SITE_URL__}privacy.html`
 const themes = [{ id: 'system', label: '기기 설정' }, { id: 'light', label: '밝게' }, { id: 'dark', label: '어둡게' }]
 const askReset = ref(false)
 const licenses = [
@@ -48,6 +49,7 @@ function reset() {
       <p>이 앱은 정식 성격유형 검사와 관련이 없는 놀이입니다. 유형별 반응은 앱이 정한 놀이 규칙이며, 실제 사람을 유형으로 판단할 수 없습니다.</p>
       <p>성별에 따른 성향도 앱이 정한 놀이 규칙입니다. 실제 사람은 성별로 나뉘지 않습니다.</p>
       <p class="hint">기록은 이 기기 안에만 저장돼요. 광고를 보여 주는 도구 외에는 어떤 정보도 밖으로 보내지 않아요. 앱은 켜질 때 새 버전이 있는지 확인하고 있으면 받아 오는데, 이때도 내 기록이나 기기 정보는 보내지 않아요.</p>
+      <a class="button small" :href="privacyUrl" target="_blank" rel="noopener">개인정보처리방침 보기</a>
     </section>
 
     <section class="card">
