@@ -80,7 +80,9 @@
 - `variants`: 선택지 축의 두 글자 각각에 `reply`, `inner`, `score`(-2~+2 정수).
 - `override`(선택): 말투를 덧입힌 결과가 어색한 유형만 답장을 직접 쓴다. 이때는 말투를 덧입히지 않는다.
 
-## situations-exclusive.json — 전용 상황 32개
+## situations-exclusive.json — 전용 상황 96개 (유형마다 6개)
+
+1~2번은 처음부터 나온다. 3~4번에는 `"stage": 2`, 5~6번에는 `"stage": 3`이 있고, 그 유형과의 관계 단계가 그 숫자 이상일 때 나온다.
 
 유형마다 2개. 글자 변형이 없고 컨디션도 적용하지 않는다. 답장은 그 유형의 말투로 직접 쓴다.
 
@@ -96,6 +98,20 @@
   ]
 }
 ```
+
+## special-days.json — 특별한 날 3종
+
+```json
+{
+  "id": "trip", "name": "여행 가는 날", "stage": 2,
+  "intro": "오늘은 둘이 떠나는 1박 여행. 기차는 9시에 떠난다.",
+  "situations": [ /* 시간대마다 하나씩 다섯 개. 형식은 공통 상황과 같다(id는 d-<날>-<시간대>). */ ]
+}
+```
+
+- `stage`: 이 단계부터 고를 수 있다(2 이상).
+- `intro`: 시작 화면에 나오는 한 줄.
+- 장면마다 `axis`가 있고, 선택지의 `variants`에 그 축의 두 글자별 답장, 속마음, 점수를 쓴다.
 
 ## gender-traits.json — 성별 성향
 
@@ -146,3 +162,26 @@
 | 선택지 | 20자 |
 | 답장 | 40자 |
 | 속마음 | 50자, 2문장 이내 |
+
+## 관계 단계와 오늘의 도전 (`game-config.json`)
+
+```json
+"bond": {
+  "gain": { "s": 4, "a": 3, "b": 2, "c": 1 },
+  "stages": [ { "id": 1, "min": 0, "name": "알아 가는 사이" }, { "id": 2, "min": 6, "name": "편해진 사이" } ]
+},
+"daily": {
+  "bondBonus": 3,
+  "goals": [ { "id": "grade-s", "label": "천생연분(S)으로 끝내기" }, { "id": "high", "label": "호감도 90 이상으로 끝내기", "affinity": 90 } ]
+}
+```
+
+- `bond.gain`: 하루가 끝났을 때 등급별로 받는 관계 점수.
+- `bond.stages`: 단계. `id`는 1부터 차례대로, `min`은 그 단계가 되는 점수.
+- `daily.goals`의 `id`는 `grade-s`, `no-minus`, `no-undo`, `high` 중 하나(판정은 `engine.js`의 `goalMet`).
+- `types.json`의 유형마다 `bondLines`(네 줄): 2~5단계가 될 때 하는 한마디.
+
+## 기기에 저장하는 것 (`localStorage`의 `sokmaeum.v1`)
+
+- `types[유형]`: `best`, `grades`, `hidden`, `bond`(관계 점수), `days`(보낸 하루 수), `seen`(속마음을 본 선택지 id), `specials`(보낸 특별한 날 id)
+- `daily`: `date`(마지막으로 도전에 성공한 날), `streak`(연속 일수), `wins`(성공한 날 수)

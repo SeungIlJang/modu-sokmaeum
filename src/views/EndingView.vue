@@ -2,8 +2,8 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import Avatar from '../components/Avatar.vue'
 import { useReward } from '../services/useReward.js'
-import { myWayAffinity } from '../game/engine.js'
-import { config, traitRulesFor } from '../game/data.js'
+import { bondStage, myWayAffinity, nextBondStage } from '../game/engine.js'
+import { config, exclusive, specialDays, traitRulesFor } from '../game/data.js'
 import { book, openHidden, typeRecord } from '../stores/book.js'
 import { currentGrade, currentLook, currentType, day } from '../stores/day.js'
 import { isStoreApp } from '../utils/platform.js'
@@ -18,6 +18,18 @@ const expression = { s: 'happy', a: 'happy', b: 'base', c: 'sad' }[grade.id]
 const earlyLine = day.early ? `${day.endedAt}에 하루가 끝남` : ''
 const hiddenOpen = computed(() => typeRecord(type.id).hidden)
 const learned = [...new Set(day.learned)]
+// 어떤 하루였는지: 평범한 날은 컨디션, 특별한 날은 그 이름.
+const dayLabel = day.condition ? '오늘의 컨디션' : '특별한 날'
+const dayName = day.condition?.name ?? day.special.name
+// 관계 점수와 단계. 단계가 올랐으면 그 유형의 한마디와 새로 열린 것을 보여 준다.
+const bond = day.outcome.bond
+const stage = bondStage(bond.after, config)
+const next = nextBondStage(bond.after, config)
+const opened = bond.stageUp ? [
+  ...(exclusive.some(item => item.type === type.id && item.stage === bond.stageUp.id) ? [`${type.id}만의 새 장면 ${exclusive.filter(item => item.type === type.id && item.stage === bond.stageUp.id).length}개`] : []),
+  ...specialDays.filter(item => item.stage === bond.stageUp.id).map(item => `특별한 날 '${item.name}'`)
+] : []
+const challenge = day.outcome.challenge
 // 오늘 나온 상황들을 내 유형답게만 골랐다면 어떻게 끝났을지(같은 점수의 선택지는 고르게 나눈 평균).
 const myWay = book.myType ? Math.round(myWayAffinity(book.myType, type.id, day.situations, day.condition, config, traitRulesFor(day.lookIndex))) : null
 
@@ -37,7 +49,7 @@ async function makeCard() {
     const { endingCardFile } = await import('../utils/shareCard.js')
     file = await endingCardFile({
       typeId: type.id, lookName: look.name, nickname: type.nickname, avatar: look.avatar, expression,
-      ending, affinity: day.affinity, gradeLabel: grade.label, conditionName: day.condition.name, earlyLine
+      ending, affinity: day.affinity, gradeLabel: grade.label, conditionLabel: dayLabel, conditionName: dayName, earlyLine
     })
     if (preview.value) URL.revokeObjectURL(preview.value)
     preview.value = URL.createObjectURL(file)
@@ -93,9 +105,25 @@ onBeforeUnmount(() => { if (preview.value) URL.revokeObjectURL(preview.value) })
         <b>{{ day.affinity }}</b>
       </div>
       <p class="grade-line"><span class="grade-mark" :class="`grade-${grade.id}`">{{ grade.id.toUpperCase() }}</span> {{ grade.label }}</p>
-      <p class="condition-line">오늘의 컨디션 · <b>{{ day.condition.name }}</b></p>
+      <p class="condition-line">{{ dayLabel }} · <b>{{ dayName }}</b></p>
       <p v-if="earlyLine" class="condition-line">{{ earlyLine }}</p>
     </article>
+
+    <section v-if="challenge" class="card challenge-result" :class="{ met: challenge.met }">
+      <span class="eyebrow">오늘의 도전</span>
+      <p><b>{{ challenge.met ? '성공' : '아쉽게 실패' }}</b> · {{ day.challenge.goal.label }}</p>
+      <p class="hint">{{ challenge.first ? `관계 점수를 ${config.daily.bondBonus}점 더 받았어요.` : challenge.met ? '오늘은 이미 성공해서 덤 점수는 없어요.' : '오늘 안에 몇 번이든 다시 할 수 있어요.' }}</p>
+    </section>
+
+    <section class="card bond-result" :class="{ up: bond.stageUp }">
+      <span class="eyebrow">우리 사이 · {{ stage.id }}단계</span>
+      <p><b>+{{ bond.gain }}</b> {{ stage.name }}<template v-if="next"> · '{{ next.name }}'까지 {{ next.min - bond.after }}점</template></p>
+      <template v-if="bond.stageUp">
+        <p class="stage-up">단계가 올랐어요 · {{ bond.stageUp.name }}</p>
+        <p class="stage-line">{{ look.name }}: "{{ type.bondLines[bond.stageUp.id - 2] }}"</p>
+        <ul v-if="opened.length" class="memo"><li v-for="line in opened" :key="line">{{ line }} 열림</li></ul>
+      </template>
+    </section>
 
     <dl class="traits card">
       <div><dt>얄미운 점</dt><dd>{{ type.annoying }}</dd></div>
@@ -112,7 +140,7 @@ onBeforeUnmount(() => { if (preview.value) URL.revokeObjectURL(preview.value) })
 
     <div class="actions">
       <button class="button primary" type="button" :disabled="sharing" @click="makeCard">{{ sharing && !preview ? '카드 만드는 중…' : '엔딩 카드 공유' }}</button>
-      <router-link :to="`/type/${type.id}`" class="button secondary">다시 하기</router-link>
+      <router-link :to="day.mode === 'daily' ? '/' : `/type/${type.id}`" class="button secondary">{{ day.mode === 'daily' ? '도전 다시 하기' : '다시 하기' }}</router-link>
     </div>
 
     <section class="hidden-ending card">

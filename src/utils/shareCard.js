@@ -36,7 +36,7 @@ function loadImage(src) {
   })
 }
 
-// card: { typeId, lookName, nickname, avatar, expression, ending, affinity, gradeLabel, conditionName, earlyLine }
+// card: { typeId, lookName, nickname, avatar, expression, ending, affinity, gradeLabel, conditionLabel, conditionName, earlyLine }
 export async function drawEndingCard(card) {
   const canvas = document.createElement('canvas')
   canvas.width = 1080
@@ -106,7 +106,7 @@ export async function drawEndingCard(card) {
   c.textAlign = 'center'
   c.fillStyle = COLORS.muted
   c.font = `600 36px ${SANS}`
-  c.fillText(`오늘의 컨디션 · ${card.conditionName}`, 540, barY + 124)
+  c.fillText(`${card.conditionLabel ?? '오늘의 컨디션'} · ${card.conditionName}`, 540, barY + 124)
   if (card.earlyLine) c.fillText(card.earlyLine, 540, barY + 172)
 
   c.fillStyle = COLORS.accent

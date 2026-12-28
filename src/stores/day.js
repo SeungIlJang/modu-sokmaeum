@@ -1,8 +1,8 @@
 // 지금 진행 중인 하루. 메모리에만 둔다(앱을 끄면 하루는 사라지고 도감만 남는다).
 import { reactive } from 'vue'
-import { applyPoints, buildDay, endsEarly, gradeFor, resolveChoice, spokenTime } from '../game/engine.js'
-import { common, conditions, config, exclusive, traitRulesFor, typeById } from '../game/data.js'
-import { recordDay } from './book.js'
+import { applyPoints, buildDay, buildSpecialDay, dailyChallenge, dateKey, endsEarly, goalMet, gradeFor, resolveChoice, seededRng, spokenTime, unlockedAt } from '../game/engine.js'
+import { common, conditions, config, exclusive, traitRulesFor, typeById, types } from '../game/data.js'
+import { dailyDone, recordDaily, recordDay, recordSeen, stageOf } from './book.js'
 
 export const day = reactive({
   active: false,
@@ -22,16 +22,35 @@ export const day = reactive({
   learned: [],
   ended: false,
   early: false,
-  endedAt: ''
+  endedAt: '',
+  // 하루의 종류: 'normal'(평범한 날), 'special'(특별한 날), 'daily'(오늘의 도전)
+  mode: 'normal',
+  special: null,
+  challenge: null,
+  // 감점받은 횟수(확정된 선택만). 도전 목표 판정에 쓴다.
+  minus: 0,
+  // 하루가 끝났을 때의 결과: { bond: { gain, before, after, stageUp }, challenge: { met, first } | null }
+  outcome: null
 })
 
-export function prepareDay(typeId, lookIndex) {
-  const built = buildDay({ typeId, common, exclusive, conditions })
+// 오늘의 도전(날짜로 정해진다).
+export const todayChallenge = () => dailyChallenge(dateKey(), { types, conditions, config })
+
+// 하루 준비. special을 주면 특별한 날, challenge를 주면 오늘의 도전, 둘 다 없으면 평범한 날.
+// 평범한 날의 전용 상황은 관계 단계로 열린 것 중에서 뽑는다. 도전은 누구에게나 같은 하루가 나오도록 처음부터 열린 것만 쓴다.
+export function prepareDay(typeId, lookIndex, { special = null, challenge = null } = {}) {
+  const stage = stageOf(typeId).id
+  const built = special
+    ? buildSpecialDay(typeId, special)
+    : challenge
+      ? buildDay({ typeId, common, exclusive: exclusive.filter(item => !item.stage), conditions, condition: challenge.condition }, seededRng(challenge.seed))
+      : buildDay({ typeId, common, exclusive: exclusive.filter(item => unlockedAt(item, stage)), conditions })
   Object.assign(day, {
     active: true, typeId, lookIndex,
     condition: built.condition, hint: built.hint, situations: built.situations,
     index: 0, affinity: config.startAffinity, picked: null, result: null, before: config.startAffinity,
-    undoLeft: config.undoPerDay, learned: [], ended: false, early: false, endedAt: ''
+    undoLeft: config.undoPerDay, learned: [], ended: false, early: false, endedAt: '',
+    mode: special ? 'special' : challenge ? 'daily' : 'normal', special, challenge, minus: 0, outcome: null
   })
 }
 
@@ -47,6 +66,8 @@ export function choose(choice) {
   day.picked = choice
   day.result = { ...result, delta: applyPoints(day.affinity, result.points, config) - day.affinity }
   day.affinity = applyPoints(day.affinity, result.points, config)
+  // 속마음을 본 선택은 되돌려도 모은 것으로 남는다.
+  recordSeen(day.typeId, choice.id)
 }
 
 // 이 선택 뒤에 하루가 끝나는지(마지막 상황이거나 조기 종료).
@@ -66,11 +87,21 @@ export function undo() {
 export function advance() {
   if (!day.picked) return false
   if (day.result.letter && day.result.score >= config.principleUnlockScore) day.learned.push(day.result.letter)
+  if (day.result.delta < 0) day.minus += 1
   if (willEnd()) {
     day.early = endsEarly(day.affinity, config)
     day.endedAt = spokenTime(currentSituation().time)
     day.ended = true
-    recordDay(day.typeId, currentGrade().id, day.learned)
+    // 오늘의 도전: 목표를 이뤘고 오늘 처음이면 덤 점수를 준다.
+    let challenge = null
+    if (day.mode === 'daily') {
+      const met = goalMet(day.challenge.goal, { affinity: day.affinity, minus: day.minus, undoUsed: config.undoPerDay - day.undoLeft, early: day.early }, config)
+      const first = met && !dailyDone(day.challenge.key)
+      if (first) recordDaily(day.challenge.key)
+      challenge = { met, first }
+    }
+    const bond = recordDay(day.typeId, currentGrade().id, day.learned, { bonus: challenge?.first ? config.daily.bondBonus : 0, specialId: day.special?.id ?? null })
+    day.outcome = { bond, challenge }
     return true
   }
   day.index += 1

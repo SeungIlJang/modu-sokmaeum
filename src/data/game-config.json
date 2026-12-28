@@ -22,6 +22,25 @@
     "inner": 50,
     "innerSentences": 2
   },
+  "bond": {
+    "gain": { "s": 4, "a": 3, "b": 2, "c": 1 },
+    "stages": [
+      { "id": 1, "min": 0, "name": "알아 가는 사이" },
+      { "id": 2, "min": 6, "name": "편해진 사이" },
+      { "id": 3, "min": 14, "name": "속을 아는 사이" },
+      { "id": 4, "min": 24, "name": "없으면 허전한 사이" },
+      { "id": 5, "min": 36, "name": "단짝" }
+    ]
+  },
+  "daily": {
+    "bondBonus": 3,
+    "goals": [
+      { "id": "grade-s", "label": "천생연분(S)으로 끝내기" },
+      { "id": "no-minus", "label": "한 번도 감점 없이 하루 끝내기" },
+      { "id": "no-undo", "label": "되돌리기 없이 A 이상으로 끝내기" },
+      { "id": "high", "label": "호감도 90 이상으로 끝내기", "affinity": 90 }
+    ]
+  },
   "balance": {
     "bestAtLeast": 80,
     "worstAtMost": 39,

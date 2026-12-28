@@ -1,7 +1,7 @@
 <script setup>
 import Avatar from '../components/Avatar.vue'
-import { LETTERS, config, principles, types } from '../game/data.js'
-import { book, typeRecord } from '../stores/book.js'
+import { LETTERS, choiceTotal, config, principles, types } from '../game/data.js'
+import { book, seenCount, stageOf, typeRecord } from '../stores/book.js'
 
 const grades = [...config.grades].sort((a, b) => b.min - a.min)
 const opened = letter => book.principles[letter] ?? 0
@@ -23,12 +23,13 @@ const opened = letter => book.principles[letter] ?? 0
     </ul>
 
     <h2 class="section-title">유형별 기록</h2>
+    <p class="hint">고른 말마다 속마음이 하나씩 모여요. 같은 장면에서 다른 말을 골라 보면 다른 속마음이 나와요.</p>
     <ul class="book-types">
       <li v-for="type in types" :key="type.id" class="card">
         <details>
           <summary>
             <span class="duo"><Avatar v-for="look in type.looks" :key="look.name" :spec="look.avatar" :size="34" /></span>
-            <span class="book-name"><strong>{{ type.id }}</strong><small>{{ type.nickname }}</small></span>
+            <span class="book-name"><strong>{{ type.id }}</strong><small>{{ stageOf(type.id).name }} · 속마음 {{ seenCount(type.id) }}/{{ choiceTotal(type.id) }}</small></span>
             <span class="book-marks">
               <span v-for="grade in grades" :key="grade.id" class="grade-mark" :class="typeRecord(type.id).grades.includes(grade.id) ? `grade-${grade.id}` : 'none'">{{ grade.id.toUpperCase() }}</span>
               <span class="hidden-mark" :class="{ open: typeRecord(type.id).hidden }">{{ typeRecord(type.id).hidden ? '✦' : '✧' }}</span>
@@ -47,7 +48,10 @@ const opened = letter => book.principles[letter] ?? 0
               <dd v-else class="locked">엔딩 카드 아래에서 열 수 있어요</dd>
             </div>
           </dl>
-          <router-link :to="`/type/${type.id}`" class="button small">{{ type.id }}와 하루 보내기</router-link>
+          <div class="book-links">
+            <router-link :to="`/book/${type.id}`" class="button small">모은 속마음 보기</router-link>
+            <router-link :to="`/type/${type.id}`" class="button small">하루 보내기</router-link>
+          </div>
         </details>
       </li>
     </ul>

@@ -17,7 +17,8 @@ const steps = [
   { id: 'partner', eyebrow: '2. 상대 고르기', title: '유형을 고르고, 모습을 골라요' },
   { id: 'day', eyebrow: '3. 하루 보내기', title: '상황 다섯 개, 선택은 셋 중 하나' },
   { id: 'affinity', eyebrow: '4. 호감도', title: '50에서 시작해 하루 끝에 등급이 나와요' },
-  { id: 'extras', eyebrow: '5. 더 즐기기', title: '되돌리기, 숨겨진 엔딩, 도감' }
+  { id: 'grow', eyebrow: '5. 사이가 깊어지기', title: '하루가 쌓이면 새 장면이 열려요' },
+  { id: 'extras', eyebrow: '6. 더 즐기기', title: '되돌리기, 숨겨진 엔딩, 도감' }
 ]
 const index = ref(0)
 const step = computed(() => steps[index.value])
@@ -130,11 +131,20 @@ function back() {
       </div>
     </template>
 
+    <template v-else-if="step.id === 'grow'">
+      <ul class="guide-list">
+        <li><b>우리 사이</b>하루가 끝날 때마다 등급만큼 관계 점수가 쌓여요. 점수가 모이면 '{{ config.bond.stages[0].name }}'에서 '{{ config.bond.stages[config.bond.stages.length - 1].name }}'까지 {{ config.bond.stages.length }}단계로 올라가요. 유형마다 따로 쌓여요.</li>
+        <li><b>새로 열리는 것</b>단계가 오르면 그 유형만의 장면이 더 나오고, '여행 가는 날' 같은 특별한 날을 고를 수 있어요. 오를 때마다 상대가 한마디를 해요.</li>
+        <li><b>오늘의 도전</b>홈 맨 위에 매일 새 도전이 하나 와요. 상대와 컨디션, 목표가 정해져 있고, 성공하면 관계 점수를 {{ config.daily.bondBonus }}점 더 받아요.</li>
+        <li><b>속마음 모으기</b>고른 말마다 속마음이 도감에 모여요. 같은 장면에서 다른 말을 골라 보면 다른 속마음이 나와요.</li>
+      </ul>
+    </template>
+
     <template v-else>
       <ul class="guide-list">
         <li><b>되돌리기</b>방금 한 선택을 하루에 {{ config.undoPerDay }}번 다시 고를 수 있어요. 하루가 일찍 끝난 직후에도 쓸 수 있어요. 광고를 보면 열려요.</li>
         <li><b>숨겨진 엔딩</b>엔딩 화면에서 '다음 날 아침, 상대의 메모장'을 열 수 있어요. 광고를 보면 열리고, 한 번 열면 도감에 남아요.</li>
-        <li><b>도감</b>유형별로 본 엔딩과 최고 등급이 쌓여요. +2점을 받을 때마다 그 글자가 좋아하는 것을 알려 주는 '원리'도 하나씩 열려요.</li>
+        <li><b>도감</b>유형별로 본 엔딩과 최고 등급, 모은 속마음이 쌓여요. +2점을 받을 때마다 그 글자가 좋아하는 것을 알려 주는 '원리'도 하나씩 열려요.</li>
         <li><b>내 방식 견주기</b>내 유형을 정해 두면 홈과 엔딩에서 '내 방식대로만 했다면'의 호감도를 보여 줘요.</li>
       </ul>
       <p class="hint">광고는 되돌리기와 숨겨진 엔딩에만 있어요. 광고를 불러오지 못하면 그냥 열어 드려요.</p>

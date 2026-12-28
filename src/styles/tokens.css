@@ -1,5 +1,8 @@
 /* 색과 크기. 밝은 화면이 기본이고, 기기가 어두운 화면이면(또는 정보 화면에서 '어둡게'를 고르면) 아래 값으로 바뀐다. */
 :root {
+  /* 시스템 바 여백: Capacitor가 넣어 주는 값을 먼저 쓰고, 없으면 브라우저 값을 쓴다(구형 안드로이드 WebView는 env가 0으로 나온다). */
+  --safe-top:var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom:var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --bg:#FFF6F0;
   --surface:#FFFFFF;
   --surface-2:#FBE9DF;

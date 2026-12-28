@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { AXES, SLOTS, allLayouts, applyPoints, betterGrade, buildDay, compareTypes, endsEarly, gradeFor, layoutDay, letterFor, myWayAffinity, resolveChoice, spokenTime } from '../src/game/engine.js'
+import { AXES, SLOTS, allLayouts, applyPoints, betterGrade, bondGain, bondStage, buildDay, buildSpecialDay, compareTypes, dailyChallenge, dateKey, goalMet, nextBondStage, previousDateKey, seededRng, unlockedAt, endsEarly, gradeFor, layoutDay, letterFor, myWayAffinity, resolveChoice, spokenTime } from '../src/game/engine.js'
 import { styleReply } from '../src/game/tone.js'
 import { adUnitFor, unlocksAfter } from '../src/utils/reward.js'
 import { withWa } from '../src/utils/korean.js'
 
 const data = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'))
-const common = [...data('situations-common'), ...data('situations-relationship')], exclusive = data('situations-exclusive'), conditions = data('conditions'), config = data('game-config'), types = data('types')
+const common = [...data('situations-common'), ...data('situations-relationship')], exclusive = data('situations-exclusive'), conditions = data('conditions'), config = data('game-config'), types = data('types'), specialDays = data('special-days')
 const late = common.find(item => item.id === 'c-morning-jp')
 const choice = id => late.choices.find(item => item.id === id)
 
@@ -120,4 +120,61 @@ test('the partner look\'s gender trait adds its own score on tagged choices, for
 test('names take the particle that fits their last letter', () => {
   assert.equal(withWa('하늘'), '하늘과')
   assert.equal(withWa('지우'), '지우와')
+})
+
+test('bond points add up to stages, and stages unlock scenes', () => {
+  assert.equal(bondStage(0, config).id, 1)
+  assert.equal(bondStage(config.bond.stages[1].min, config).id, 2)
+  assert.equal(bondStage(9999, config).id, config.bond.stages.length)
+  assert.equal(nextBondStage(0, config).id, 2)
+  assert.equal(nextBondStage(9999, config), null)
+  assert.ok(bondGain('s', config) > bondGain('c', config))
+  // 처음에는 유형마다 전용 상황 2개, 3단계부터 6개가 모두 열린다.
+  const own = exclusive.filter(item => item.type === 'INFP')
+  assert.equal(own.filter(item => unlockedAt(item, 1)).length, 2)
+  assert.equal(own.filter(item => unlockedAt(item, 2)).length, 4)
+  assert.equal(own.filter(item => unlockedAt(item, 3)).length, 6)
+})
+
+test('today\'s challenge is the same all day and differs between days', () => {
+  const setup = { types, conditions, config }
+  const a = dailyChallenge('2026-12-28', setup), b = dailyChallenge('2026-12-28', setup)
+  assert.deepEqual(a, b)
+  const base = exclusive.filter(item => !item.stage)
+  const first = buildDay({ typeId: a.typeId, common, exclusive: base, conditions, condition: a.condition }, seededRng(a.seed))
+  const again = buildDay({ typeId: a.typeId, common, exclusive: base, conditions, condition: a.condition }, seededRng(a.seed))
+  assert.deepEqual(first.situations.map(item => item.id), again.situations.map(item => item.id))
+  assert.equal(first.condition.id, a.condition.id)
+  const month = Array.from({ length: 30 }, (_, i) => dailyChallenge(`2026-11-${String(i + 1).padStart(2, '0')}`, setup))
+  assert.ok(new Set(month.map(item => item.typeId)).size > 5)
+  assert.ok(new Set(month.map(item => item.goal.id)).size > 1)
+  assert.equal(previousDateKey('2026-03-01'), '2026-02-28')
+  assert.equal(previousDateKey('2027-01-01'), '2026-12-31')
+  assert.equal(dateKey(new Date(2026, 0, 5)), '2026-01-05')
+})
+
+test('challenge goals read the day\'s summary', () => {
+  const goal = id => config.daily.goals.find(item => item.id === id)
+  const clean = { affinity: 85, minus: 0, undoUsed: 0, early: false }
+  assert.equal(goalMet(goal('grade-s'), clean, config), true)
+  assert.equal(goalMet(goal('grade-s'), { ...clean, affinity: 75 }, config), false)
+  assert.equal(goalMet(goal('no-minus'), clean, config), true)
+  assert.equal(goalMet(goal('no-minus'), { ...clean, minus: 1 }, config), false)
+  assert.equal(goalMet(goal('no-undo'), { ...clean, affinity: 60 }, config), true)
+  assert.equal(goalMet(goal('no-undo'), { ...clean, undoUsed: 1 }, config), false)
+  assert.equal(goalMet(goal('high'), { ...clean, affinity: 90 }, config), true)
+  assert.equal(goalMet(goal('high'), clean, config), false)
+})
+
+test('a special day is its five scenes in order, with no condition', () => {
+  for (const special of specialDays) {
+    const built = buildSpecialDay('ENFP', special)
+    assert.deepEqual(built.situations.map(item => item.slot), SLOTS)
+    assert.equal(built.condition, null)
+    assert.equal(built.hint, special.intro)
+    // 컨디션이 없어도 선택 결과가 나온다(점수를 곱하지 않는다).
+    const scene = built.situations[0], result = resolveChoice('ENFP', scene, scene.choices[0], null, config)
+    assert.equal(result.boosted, false)
+    assert.equal(result.points, result.score)
+  }
 })

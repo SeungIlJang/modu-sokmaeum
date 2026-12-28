@@ -46,14 +46,69 @@ export function allLayouts(special, common) {
 
 // 하루 만들기: 전용 상황 하나를 뽑아 제 시간대에 넣고, 나머지 네 시간대에 네 축을 하나씩 무작위로 놓는다.
 // 시간대·축마다 후보가 여럿이면 그중 하나를 무작위로 고른다.
-// 선택지 순서도 섞는다. 컨디션과 그 힌트 문장도 여기서 정한다.
-export function buildDay({ typeId, common, exclusive, conditions }, rng = Math.random) {
+// 선택지 순서도 섞는다. 컨디션과 그 힌트 문장도 여기서 정한다(condition을 주면 그 컨디션으로 고정).
+// exclusive에는 지금 쓸 수 있는 전용 상황만 넘긴다(관계 단계로 열린 것).
+export function buildDay({ typeId, common, exclusive, conditions, condition: fixed = null }, rng = Math.random) {
   const special = pick(exclusive.filter(item => item.type === typeId), rng)
   const picks = AXES.map(() => Math.floor(rng() * common.length))
   const situations = layoutDay(special, shuffle(AXES, rng), common, picks)
     .map(item => ({ ...item, choices: shuffle(item.choices, rng) }))
-  const condition = pick(conditions, rng)
+  const condition = fixed ?? pick(conditions, rng)
   return { typeId, condition, hint: pick(condition.hints, rng), situations }
+}
+
+// 특별한 날: 정해진 다섯 장면을 시간대 순서대로 보낸다. 컨디션은 없고, 선택지 순서만 섞는다.
+export function buildSpecialDay(typeId, special, rng = Math.random) {
+  const situations = SLOTS.map(slot => special.situations.find(item => item.slot === slot))
+    .map(item => ({ ...item, choices: shuffle(item.choices, rng) }))
+  return { typeId, condition: null, hint: special.intro, situations }
+}
+
+// 관계 단계. 하루가 끝날 때마다 등급만큼 점수가 쌓이고, 점수가 기준을 넘으면 단계가 오른다.
+const byMin = config => [...config.bond.stages].sort((a, b) => a.min - b.min)
+export const bondStage = (points, config) => byMin(config).filter(stage => points >= stage.min).pop()
+export const nextBondStage = (points, config) => byMin(config).find(stage => stage.min > points) ?? null
+export const bondGain = (gradeId, config) => config.bond.gain[gradeId] ?? 0
+// 단계로 열리는 것(전용 상황, 특별한 날)이 지금 단계에서 열려 있는지. stage가 없으면 처음부터 열려 있다.
+export const unlockedAt = (item, stageId) => (item.stage ?? 1) <= stageId
+
+// 날짜로 정해지는 무작위. 같은 날에는 같은 값이 나온다(오늘의 도전에 쓴다).
+export function hashSeed(text) {
+  let h = 2166136261
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0
+  return h
+}
+export function seededRng(seed) {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0
+    let t = Math.imul(a ^ (a >>> 15), a | 1)
+    t = (t + Math.imul(t ^ (t >>> 7), t | 61)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+export const dateKey = (date = new Date()) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+export function previousDateKey(key) {
+  const [y, m, d] = key.split('-').map(Number)
+  return dateKey(new Date(y, m - 1, d - 1))
+}
+
+// 오늘의 도전: 그날의 상대 유형, 컨디션, 목표. 하루의 상황도 같은 씨앗으로 만든다.
+export function dailyChallenge(key, { types, conditions, config }) {
+  const rng = seededRng(hashSeed(`daily:${key}`))
+  const type = pick(types, rng), condition = pick(conditions, rng), goal = pick(config.daily.goals, rng)
+  return { key, typeId: type.id, condition, goal, seed: hashSeed(`day:${key}`) }
+}
+
+// 도전 목표를 이뤘는지. summary: { affinity, minus(감점받은 횟수), undoUsed(되돌린 횟수), early(조기 종료) }
+export function goalMet(goal, summary, config) {
+  const grade = gradeFor(summary.affinity, config).id
+  if (goal.id === 'grade-s') return grade === 's'
+  if (goal.id === 'no-minus') return !summary.early && summary.minus === 0
+  if (goal.id === 'no-undo') return summary.undoUsed === 0 && ['s', 'a'].includes(grade)
+  if (goal.id === 'high') return summary.affinity >= goal.affinity
+  return false
 }
 
 // 선택 하나의 결과. 공통 상황은 상대 유형이 그 축에서 가진 글자의 문구와 점수를 쓴다.

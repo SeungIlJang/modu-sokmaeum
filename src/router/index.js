@@ -16,6 +16,7 @@ const router = createRouter({
     { path: '/guide', component: () => import('../views/GuideView.vue') },
     { path: '/me', component: () => import('../views/SetupView.vue') },
     { path: '/book', component: () => import('../views/BookView.vue'), meta: { nav: true } },
+    { path: '/book/:id', component: () => import('../views/CollectionView.vue'), props: true },
     { path: '/info', component: () => import('../views/InfoView.vue'), meta: { nav: true } },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ]

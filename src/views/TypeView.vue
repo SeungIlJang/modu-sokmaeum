@@ -2,8 +2,9 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Avatar from '../components/Avatar.vue'
-import { GENDERS, compareWith, genderTraits, typeById } from '../game/data.js'
-import { book, defaultLook } from '../stores/book.js'
+import { nextBondStage, unlockedAt } from '../game/engine.js'
+import { GENDERS, choiceTotal, compareWith, config, genderTraits, specialDays, typeById } from '../game/data.js'
+import { book, defaultLook, seenCount, stageOf, typeRecord } from '../stores/book.js'
 import { prepareDay } from '../stores/day.js'
 import { withWa } from '../utils/korean.js'
 
@@ -15,8 +16,15 @@ const lookIndex = ref(defaultLook())
 const trait = computed(() => genderTraits[GENDERS[lookIndex.value]])
 const compared = computed(() => (book.myType ? compareWith(book.myType, type.value.id, lookIndex.value) : null))
 
-function start() {
-  prepareDay(type.value.id, lookIndex.value)
+// 관계 단계: 지금 단계, 다음 단계까지 남은 점수, 막대 길이.
+const record = computed(() => typeRecord(type.value.id))
+const stage = computed(() => stageOf(type.value.id))
+const next = computed(() => nextBondStage(record.value.bond, config))
+const progress = computed(() => (next.value ? Math.round((record.value.bond - stage.value.min) / (next.value.min - stage.value.min) * 100) : 100))
+const stageName = id => config.bond.stages.find(item => item.id === id).name
+
+function start(special = null) {
+  prepareDay(type.value.id, lookIndex.value, { special })
   router.push('/start')
 }
 </script>
@@ -44,6 +52,27 @@ function start() {
       <p class="hint">상황은 같지만, 모습에 따라 몇몇 선택의 점수와 속마음이 달라져요.</p>
     </section>
 
+    <section class="card bond">
+      <span class="eyebrow">우리 사이 · {{ stage.id }}단계</span>
+      <strong>{{ stage.name }}</strong>
+      <div class="meter" role="img" :aria-label="`다음 단계까지 ${progress}%`"><i :style="{ width: `${progress}%` }" /></div>
+      <p class="hint">{{ next ? `'${next.name}'까지 ${next.min - record.bond}점. 하루를 보내면 등급만큼 쌓여요.` : '가장 깊은 단계예요.' }} 지금까지 {{ record.days }}일.</p>
+      <router-link :to="`/book/${type.id}`" class="button small">모은 속마음 {{ seenCount(type.id) }} / {{ choiceTotal(type.id) }}</router-link>
+    </section>
+
+    <section class="card special-days">
+      <span class="eyebrow">특별한 날</span>
+      <ul>
+        <li v-for="special in specialDays" :key="special.id">
+          <button type="button" class="special" :disabled="!unlockedAt(special, stage.id)" @click="start(special)">
+            <strong>{{ special.name }}</strong>
+            <small>{{ !unlockedAt(special, stage.id) ? `'${stageName(special.stage)}'부터 열려요` : record.specials.includes(special.id) ? '다녀옴 · 다시 가기' : '새로 열림 · 가 보기' }}</small>
+          </button>
+        </li>
+      </ul>
+      <p class="hint">특별한 날은 장면 다섯 개가 정해져 있고, 컨디션이 없어요.</p>
+    </section>
+
     <dl class="traits card">
       <div><dt>얄미운 점</dt><dd>{{ type.annoying }}</dd></div>
       <div><dt>사랑스러운 점</dt><dd>{{ type.lovable }}</dd></div>
@@ -69,7 +98,7 @@ function start() {
     </section>
 
     <div class="dock">
-      <button class="button primary" type="button" @click="start">{{ withWa(type.looks[lookIndex].name) }} 하루 보내기</button>
+      <button class="button primary" type="button" @click="start()">{{ withWa(type.looks[lookIndex].name) }} 하루 보내기</button>
     </div>
   </section>
 </template>
