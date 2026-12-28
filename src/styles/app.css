@@ -365,3 +365,12 @@ ul,ol { padding:0; list-style:none; }
 .guide-dock .button { flex:1; }
 .guide-dock .button.primary { flex:2; }
 .guide-head .link { border:0; background:none; padding:6px 0; font-size:var(--font-small); }
+
+/* 홈 맨 위: 내 설정 요약과 바꾸기 */
+.me-bar { display:flex; align-items:center; gap:8px; min-height:48px; margin-bottom:14px; padding:8px 14px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); text-decoration:none; }
+.me-bar-label { padding:1px 7px; border-radius:8px; background:var(--accent); color:var(--accent-ink); font-size:12px; font-weight:700; }
+.me-bar strong { flex:1; min-width:0; font-size:var(--font-body); }
+.me-bar-action { color:var(--accent); font-size:var(--font-small); font-weight:700; white-space:nowrap; }
+.setup .dock { display:flex; gap:8px; }
+.setup .dock .button { flex:1; }
+.setup .dock .button.primary { flex:2; }

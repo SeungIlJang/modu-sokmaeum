@@ -1,5 +1,10 @@
 apply plugin: 'com.android.application'
 
+// 버전은 package.json 한 곳에서만 관리한다.
+def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json'), 'UTF-8').version
+// APK 파일 이름에 쓰는 앱 이름 (모두의속마음)
+def apkAppName = '\uBAA8\uB450\uC758\uC18D\uB9C8\uC74C'
+
 android {
     namespace = "com.moduseries.sokmaeum"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -8,7 +13,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -20,6 +25,12 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    // 예: 모두의속마음-0.1.0-debug.apk
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "${apkAppName}-${variant.versionName}-${variant.buildType.name}.apk"
         }
     }
 }

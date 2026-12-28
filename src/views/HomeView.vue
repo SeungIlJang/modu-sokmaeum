@@ -6,6 +6,11 @@ import { book, defaultLook, typeRecord } from '../stores/book.js'
 
 <template>
   <section class="page">
+    <router-link to="/me" class="me-bar" aria-label="내 성별과 유형 바꾸기">
+      <span class="me-bar-label">나</span>
+      <strong>{{ book.myGender === 'm' ? '남자' : '여자' }} · {{ book.myType ?? '유형 모름' }}</strong>
+      <span class="me-bar-action">바꾸기 ›</span>
+    </router-link>
     <h1 class="page-title">오늘은 누구와 하루를 보낼까요?</h1>
     <ul class="type-grid">
       <li v-for="type in types" :key="type.id">

@@ -25,18 +25,21 @@ function pick(axis, letter) {
   unknown.value = false
 }
 
+const wasDone = book.setupDone
+
 function done() {
   saveProfile(myGender.value, myType.value)
-  router.replace('/')
+  if (wasDone) router.back()
+  else router.replace('/')
 }
 </script>
 
 <template>
   <section class="page with-dock setup">
     <header>
-      <span class="eyebrow">시작하기 전에</span>
-      <h1 class="page-title">나를 알려 주세요</h1>
-      <p class="hint">이 기기에만 저장돼요. 정보 화면에서 언제든 바꿀 수 있어요.</p>
+      <span class="eyebrow">{{ book.setupDone ? '내 설정' : '시작하기 전에' }}</span>
+      <h1 class="page-title">{{ book.setupDone ? '나를 다시 알려 주세요' : '나를 알려 주세요' }}</h1>
+      <p class="hint">{{ book.setupDone ? '잘못 골랐거나 달라졌다면 고쳐 주세요. 도감 기록은 그대로 남아요.' : '이 기기에만 저장돼요. 홈 맨 위에서 언제든 바꿀 수 있어요.' }}</p>
     </header>
 
     <h2 class="section-title">내 성별</h2>
@@ -61,6 +64,7 @@ function done() {
     <p class="hint">상대는 유형을 고른 다음 남자 모습과 여자 모습 중에서 골라요. 모습에 따라 반응이 조금 달라져요.</p>
 
     <div class="dock">
+      <button v-if="book.setupDone" class="button" type="button" @click="router.back()">취소</button>
       <button class="button primary" type="button" :disabled="!ready" @click="done">{{ book.setupDone ? '저장' : '시작하기' }}</button>
     </div>
   </section>
