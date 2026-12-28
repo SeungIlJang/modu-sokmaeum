@@ -25,6 +25,7 @@
     "validate": "node scripts/validate-content.mjs",
     "icons": "node scripts/make-icons.mjs",
     "art": "node scripts/art.mjs",
+    "store": "node scripts/store-assets.mjs",
     "ota:publish": "node scripts/ota-publish.mjs"
   },
   "dependencies": {
