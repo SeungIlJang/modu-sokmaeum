@@ -62,4 +62,4 @@ cd android && ./gradlew assembleDebug
 
 ## 처음 사용법
 
-처음 실행하면 사용법 일곱 장(`src/views/GuideView.vue`, `/guide`)을 보여 주고 이어서 내 성별과 내 유형을 받는다. 건너뛸 수 있고, 정보 화면의 "사용법 자세히 보기"로 다시 볼 수 있다.
+처음 실행하면 사용법 일곱 장(`src/views/GuideView.vue`, `/guide`)을 보여 주고 이어서 내 성별과 내 유형을 받는다. 유형을 정하면 그 유형 설명(`src/views/MyTypeView.vue`, `/me/type`)을 보여 준 뒤 홈으로 간다. 건너뛸 수 있고, 정보 화면의 "사용법 자세히 보기"로 다시 볼 수 있다.

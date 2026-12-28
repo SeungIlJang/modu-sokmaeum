@@ -15,6 +15,7 @@ const router = createRouter({
     { path: '/ending', component: () => import('../views/EndingView.vue'), meta: { needsDay: true } },
     { path: '/guide', component: () => import('../views/GuideView.vue') },
     { path: '/me', component: () => import('../views/SetupView.vue') },
+    { path: '/me/type', component: () => import('../views/MyTypeView.vue') },
     { path: '/book', component: () => import('../views/BookView.vue'), meta: { nav: true } },
     { path: '/book/:id', component: () => import('../views/CollectionView.vue'), props: true },
     { path: '/info', component: () => import('../views/InfoView.vue'), meta: { nav: true } },
@@ -28,6 +29,8 @@ router.beforeEach(to => {
   if (to.path === '/guide') return true
   if (!book.seenIntro) return '/guide'
   if (!book.setupDone && to.path !== '/me') return '/me'
+  // 내 유형 설명은 내 유형을 정했을 때만 볼 수 있다.
+  if (to.path === '/me/type' && !book.myType) return '/'
   if (to.meta.needsDay && !day.active) return '/'
   if (to.path === '/ending' && !day.ended) return '/play'
   if (to.path === '/play' && day.ended) return '/ending'

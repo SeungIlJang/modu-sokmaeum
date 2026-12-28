@@ -22,11 +22,12 @@ function startChallenge() {
 
 <template>
   <section class="page">
-    <router-link to="/me" class="me-bar" aria-label="내 성별과 유형 바꾸기">
+    <div class="me-bar">
       <span class="me-bar-label">나</span>
       <strong>{{ book.myGender === 'm' ? '남자' : '여자' }} · {{ book.myType ?? '유형 모름' }}</strong>
-      <span class="me-bar-action">바꾸기 ›</span>
-    </router-link>
+      <router-link v-if="book.myType" to="/me/type" class="me-bar-action">내 유형 보기</router-link>
+      <router-link to="/me" class="me-bar-action" aria-label="내 성별과 유형 바꾸기">바꾸기 ›</router-link>
+    </div>
     <section class="card daily" :class="{ done }">
       <span class="eyebrow">오늘의 도전<em v-if="streak"> · 연속 {{ streak }}일</em></span>
       <div class="daily-row">

@@ -25,11 +25,13 @@ function pick(axis, letter) {
   unknown.value = false
 }
 
-const wasDone = book.setupDone
+const wasDone = book.setupDone, wasType = book.myType
 
 function done() {
   saveProfile(myGender.value, myType.value)
-  if (wasDone) router.back()
+  // 내 유형을 새로 정했거나 바꿨으면 그 유형 설명을 먼저 보여 준다. 모름을 골랐거나 그대로면 바로 돌아간다.
+  if (myType.value && myType.value !== wasType) router.replace('/me/type')
+  else if (wasDone) router.back()
   else router.replace('/')
 }
 </script>

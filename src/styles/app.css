@@ -423,3 +423,13 @@ ul,ol { padding:0; list-style:none; }
 .lines .got-inner b.up { color:var(--good); }
 .lines .got-inner b.down { color:var(--bad); }
 .lines li.unseen .said { color:var(--muted); }
+
+/* 내 유형 설명 */
+.me-bar-action { min-height:44px; display:inline-flex; align-items:center; padding:0 4px; text-decoration:none; }
+.my-type-page { display:flex; flex-direction:column; gap:12px; }
+.my-type-avatar { display:flex; justify-content:center; }
+.my-letters { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
+.my-letters li { display:flex; align-items:center; gap:14px; padding:12px 14px; }
+.my-letters strong { flex:0 0 32px; color:var(--accent); font-size:26px; text-align:center; }
+.my-letters span { display:flex; flex-direction:column; gap:2px; font-size:var(--font-small); color:var(--muted); }
+.my-letters b { color:var(--ink); font-size:var(--font-body); }
