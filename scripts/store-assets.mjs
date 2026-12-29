@@ -1,6 +1,7 @@
 // 플레이 스토어 공통 이미지를 store/android/ 에 만든다: 512 아이콘, 1024x500 대표 이미지, 1080x2160 화면 캡처.
 // 개발 서버(npm run dev)가 떠 있어야 하고, 이 PC에 Edge 나 Chrome 이 있어야 한다.
 // 쓰는 법: SITE=http://localhost:5173/ node scripts/store-assets.mjs
+// App Store(6.3형 1206x2622): OUT=store/ios-6.3 SHOT_W=402 SHOT_H=874 SITE=... node scripts/store-assets.mjs (화면 캡처만 만든다)
 // 화면 캡처는 꾸민 그림이 아니라 앱을 실제로 눌러서 나온 화면이다(선택은 무작위, 좋은 등급이 나올 때까지 다시 한다).
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
@@ -12,15 +13,17 @@ import sharp from 'sharp'
 const SITE = process.env.SITE ?? 'http://localhost:5173/'
 const TYPE = process.env.TYPE ?? 'ENFP'
 const root = fileURLToPath(new URL('..', import.meta.url))
-const out = join(root, 'store', 'android')
+const out = process.env.OUT ? join(root, process.env.OUT) : join(root, 'store', 'android')
+const EXTRAS = !process.env.OUT // 아이콘과 대표 이미지는 플레이 스토어용
+const SHOT_W = Number(process.env.SHOT_W ?? 360), SHOT_H = Number(process.env.SHOT_H ?? 720)
 mkdirSync(out, { recursive: true })
 
 // 1. 아이콘: 앱 아이콘과 같은 정사각 그림(모서리는 스토어가 깎는다).
-await sharp(join(root, 'assets', 'icon-only.png')).resize(512, 512).flatten({ background: '#FFF6F0' }).png().toFile(join(out, 'icon-512.png'))
-console.log('icon-512.png')
+if (EXTRAS) await sharp(join(root, 'assets', 'icon-only.png')).resize(512, 512).flatten({ background: '#FFF6F0' }).png().toFile(join(out, 'icon-512.png'))
+if (EXTRAS) console.log('icon-512.png')
 
 // 2. 화면 없는 브라우저를 DevTools 프로토콜로 움직인다.
-const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync)
+const exe = [process.env.BROWSER, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(path => path && existsSync(path))
 if (!exe) throw new Error('Edge 나 Chrome 을 찾지 못했습니다')
 const port = 9335
 const proc = spawn(exe, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'store-assets-'))}`, '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' })
@@ -48,7 +51,7 @@ const run = async expression => {
   if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
   return result.value
 }
-const shoot = async (name, width = 360, height = 720, scale = 3) => {
+const shoot = async (name, width = SHOT_W, height = SHOT_H, scale = 3) => {
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: scale > 1 })
   await wait(700)
   const { data } = await send('Page.captureScreenshot', { format: 'png' })
@@ -81,7 +84,7 @@ const pickOne = async () => {
 
 try {
   await send('Page.enable')
-  await send('Emulation.setDeviceMetricsOverride', { width: 360, height: 720, deviceScaleFactor: 3, mobile: true })
+  await send('Emulation.setDeviceMetricsOverride', { width: SHOT_W, height: SHOT_H, deviceScaleFactor: 3, mobile: true })
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: 'light' }] })
   await send('Page.navigate', { url: SITE })
   await wait(2500)
@@ -123,6 +126,7 @@ try {
   await shoot('phone-3-play.png')
 
   // 3. 대표 이미지: 앱 마크와 이름.
+  if (EXTRAS) {
   const mark = await run(`fetch('./assets/app-mark.svg').then(r => r.text())`)
   await run(`(() => {
     document.head.innerHTML = '<style>html,body{margin:0}body{width:1024px;height:500px;display:flex;align-items:center;gap:52px;padding:0 80px;box-sizing:border-box;background:#FFF6F0;color:#2A2230;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow:hidden}svg{width:320px;height:320px;flex:none;border-radius:72px}h1{font-size:84px;margin:0 0 14px;letter-spacing:-.05em;font-weight:900;white-space:nowrap}h1 b{color:#C83E23}p{font-size:34px;margin:0;color:#6F6576;font-weight:700;line-height:1.4}</style>'
@@ -130,6 +134,7 @@ try {
   })()`)
   await wait(600)
   await shoot('feature-graphic.png', 1024, 500, 1)
+  }
 } finally {
   ws.close()
   proc.kill()

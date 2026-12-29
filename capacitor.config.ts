@@ -9,6 +9,10 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   backgroundColor: '#FFF6F0',
   server: { androidScheme: 'https' },
+  // iOS 1.0은 광고 없이 낸다(실제 AdMob 앱 ID·광고 단위가 아직 없다). AdMob 플러그인을 iOS 빌드에서 빼면
+  // rewardedAd.js의 available()이 false가 되어, OTA로 어떤 번들이 와도 광고 없이 보상을 바로 준다.
+  // iOS에 광고를 넣을 때는 이 목록을 지우고 Info.plist의 GADApplicationIdentifier를 실제 값으로 바꾼다.
+  ios: { includePlugins: ['@capacitor/app', '@capacitor/filesystem', '@capacitor/share', '@capgo/capacitor-updater'] },
   plugins: {
     // OTA: 앱이 켜질 때 src/services/liveUpdate.js가 직접 새 번들을 확인한다(자동 업데이트 끔).
     // statsUrl을 비워야 플러그인이 기기 ID·버전을 Capgo 서버(plugin.capgo.app/stats)로 보내지 않는다.
